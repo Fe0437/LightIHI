@@ -39,7 +39,8 @@ export namespace lightphi::input
      * Id is nonzero and increases strictly in delivery order within a contact. A corrected sample
      * has a new Id, repeats the prediction's Sequence, and names that prediction in Corrects. Other
      * samples leave Corrects zero. Pressure is normalized to [0, 1]. Tilt and twist are radians. A
-     * value whose capability is absent remains zero or false.
+     * tilt is positive when the top of the pen leans towards growing X or Y, on the same axes as the
+     * position. A value whose capability is absent remains zero or false.
      */
     struct InputSample
     {

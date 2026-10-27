@@ -18,7 +18,8 @@ Results stay private. They name the machine and the tablet, so they are kept in
 just pen-check --record .private/manual-checks/session.json
 ```
 
-A window opens. With the tablet pen:
+A window opens and draws each stroke, thicker as the pen presses harder and red while erasing. A
+blue line at the pen shows which way it leans. With the tablet pen:
 
 1. Draw five slow strokes, pressing lightly and then hard.
 2. Draw five fast strokes.

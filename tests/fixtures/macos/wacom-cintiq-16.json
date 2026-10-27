@@ -1,0 +1,2030 @@
+{
+  "description" : "Recorded by lightphi_pen_check, leaning every way; one update in sixteen kept, with each contact's first and last samples and every sample at the tilt limit.",
+  "entries" : [
+    {
+      "capabilities" : 49,
+      "event" : {
+        "capabilityMask" : 6087,
+        "pointerType" : "pen",
+        "type" : "tabletProximity"
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Begin",
+        "pressure" : 0.3921568691730499,
+        "tiltXRadians" : 0.39266312792678604,
+        "tiltYRadians" : -0.2944853613544435,
+        "timeNanoseconds" : 473428692537500,
+        "twistRadians" : 0,
+        "x" : 198.4609375,
+        "y" : 100.04296875
+      },
+      "event" : {
+        "pressure" : 0.3921568691730499,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.249977111117893,
+        "tiltY" : 0.18747520371105075,
+        "timestamp" : 473428.6925375,
+        "type" : "leftMouseDown",
+        "x" : 198.4609375,
+        "y" : 100.04296875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.6666666865348816,
+        "tiltXRadians" : 0.36811868628370037,
+        "tiltYRadians" : -0.2944853613544435,
+        "timeNanoseconds" : 473428975970166,
+        "twistRadians" : 0,
+        "x" : 361.8203125,
+        "y" : 116.234375
+      },
+      "event" : {
+        "pressure" : 0.6666666865348816,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.23435163426618244,
+        "tiltY" : 0.18747520371105075,
+        "timestamp" : 473428.975970166,
+        "type" : "leftMouseDragged",
+        "x" : 361.8203125,
+        "y" : 116.234375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "End",
+        "pressure" : 0,
+        "tiltXRadians" : 0.36811868628370037,
+        "tiltYRadians" : -0.2944853613544435,
+        "timeNanoseconds" : 473429207948291,
+        "twistRadians" : 0,
+        "x" : 631.19921875,
+        "y" : 134.8984375
+      },
+      "event" : {
+        "pressure" : 0,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.23435163426618244,
+        "tiltY" : 0.18747520371105075,
+        "timestamp" : 473429.207948291,
+        "type" : "leftMouseUp",
+        "x" : 631.19921875,
+        "y" : 134.8984375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Begin",
+        "pressure" : 0.40392157435417175,
+        "tiltXRadians" : 0.31902980299752914,
+        "tiltYRadians" : -0.26994091971135786,
+        "timeNanoseconds" : 473429653759500,
+        "twistRadians" : 0,
+        "x" : 206.171875,
+        "y" : 238.4453125
+      },
+      "event" : {
+        "pressure" : 0.40392157435417175,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.20310068056276132,
+        "tiltY" : 0.1718497268593402,
+        "timestamp" : 473429.6537595,
+        "type" : "leftMouseDown",
+        "x" : 206.171875,
+        "y" : 238.4453125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.4274509847164154,
+        "tiltXRadians" : 0.31902980299752914,
+        "tiltYRadians" : -0.26994091971135786,
+        "timeNanoseconds" : 473429692276791,
+        "twistRadians" : 0,
+        "x" : 220.70703125,
+        "y" : 240.1953125
+      },
+      "event" : {
+        "pressure" : 0.4274509847164154,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.20310068056276132,
+        "tiltY" : 0.1718497268593402,
+        "timestamp" : 473429.692276791,
+        "type" : "leftMouseDragged",
+        "x" : 220.70703125,
+        "y" : 240.1953125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.6549019813537598,
+        "tiltXRadians" : 0.34357424464061476,
+        "tiltYRadians" : -0.31902980299752914,
+        "timeNanoseconds" : 473429959256041,
+        "twistRadians" : 0,
+        "x" : 672.53515625,
+        "y" : 238.0078125
+      },
+      "event" : {
+        "pressure" : 0.6549019813537598,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.21872615741447188,
+        "tiltY" : 0.20310068056276132,
+        "timestamp" : 473429.959256041,
+        "type" : "leftMouseDragged",
+        "x" : 672.53515625,
+        "y" : 238.0078125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "End",
+        "pressure" : 0,
+        "tiltXRadians" : 0.34357424464061476,
+        "tiltYRadians" : -0.34357424464061476,
+        "timeNanoseconds" : 473429999762041,
+        "twistRadians" : 0,
+        "x" : 690.08203125,
+        "y" : 240.6328125
+      },
+      "event" : {
+        "pressure" : 0,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.21872615741447188,
+        "tiltY" : 0.21872615741447188,
+        "timestamp" : 473429.999762041,
+        "type" : "leftMouseUp",
+        "x" : 690.08203125,
+        "y" : 240.6328125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Begin",
+        "pressure" : 0.43529412150382996,
+        "tiltXRadians" : 0.41720756956987165,
+        "tiltYRadians" : -0.39266312792678604,
+        "timeNanoseconds" : 473430337105416,
+        "twistRadians" : 0,
+        "x" : 255.36328125,
+        "y" : 328.71875
+      },
+      "event" : {
+        "pressure" : 0.43529412150382996,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.26560258796960357,
+        "tiltY" : 0.249977111117893,
+        "timestamp" : 473430.337105416,
+        "type" : "leftMouseDown",
+        "x" : 255.36328125,
+        "y" : 328.71875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "End",
+        "pressure" : 0,
+        "tiltXRadians" : 0.36811868628370037,
+        "tiltYRadians" : -0.46629645285604293,
+        "timeNanoseconds" : 473430502157041,
+        "twistRadians" : 0,
+        "x" : 442.2890625,
+        "y" : 312.16796875
+      },
+      "event" : {
+        "pressure" : 0,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.23435163426618244,
+        "tiltY" : 0.2968535416730247,
+        "timestamp" : 473430.502157041,
+        "type" : "leftMouseUp",
+        "x" : 442.2890625,
+        "y" : 312.16796875
+      }
+    },
+    {
+      "capabilities" : 49,
+      "event" : {
+        "capabilityMask" : 6087,
+        "pointerType" : "pen",
+        "type" : "tabletProximity"
+      }
+    },
+    {
+      "capabilities" : 49,
+      "event" : {
+        "capabilityMask" : 6087,
+        "pointerType" : "pen",
+        "type" : "tabletProximity"
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Begin",
+        "pressure" : 0.003921568859368563,
+        "tiltXRadians" : -0.024544441643085637,
+        "tiltYRadians" : -1.4235296769363828,
+        "timeNanoseconds" : 473431447207041,
+        "twistRadians" : 0,
+        "x" : 542.875,
+        "y" : 382.8984375
+      },
+      "event" : {
+        "pressure" : 0.003921568859368563,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.015625476851710562,
+        "tiltY" : 0.9062471388897366,
+        "timestamp" : 473431.447207041,
+        "type" : "leftMouseDown",
+        "x" : 542.875,
+        "y" : 382.8984375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.19607843458652496,
+        "tiltXRadians" : -0.07363332492925691,
+        "tiltYRadians" : -1.4235296769363828,
+        "timeNanoseconds" : 473431510231083,
+        "twistRadians" : 0,
+        "x" : 545.37109375,
+        "y" : 385.7421875
+      },
+      "event" : {
+        "pressure" : 0.19607843458652496,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.04687643055513169,
+        "tiltY" : 0.9062471388897366,
+        "timestamp" : 473431.510231083,
+        "type" : "leftMouseDragged",
+        "x" : 545.37109375,
+        "y" : 385.7421875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3294117748737335,
+        "tiltXRadians" : -0.14726664985851382,
+        "tiltYRadians" : -1.4235296769363828,
+        "timeNanoseconds" : 473431776898625,
+        "twistRadians" : 0,
+        "x" : 612.76953125,
+        "y" : 383.19140625
+      },
+      "event" : {
+        "pressure" : 0.3294117748737335,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.09375286111026337,
+        "tiltY" : 0.9062471388897366,
+        "timestamp" : 473431.776898625,
+        "type" : "leftMouseDragged",
+        "x" : 612.76953125,
+        "y" : 383.19140625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.32156863808631897,
+        "tiltXRadians" : -0.4172555079324558,
+        "tiltYRadians" : -1.472618560222554,
+        "timeNanoseconds" : 473432055853375,
+        "twistRadians" : 0,
+        "x" : 676.79296875,
+        "y" : 387.78515625
+      },
+      "event" : {
+        "pressure" : 0.32156863808631897,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.26563310647907956,
+        "tiltY" : 0.9374980925931578,
+        "timestamp" : 473432.055853375,
+        "type" : "leftMouseDragged",
+        "x" : 676.79296875,
+        "y" : 387.78515625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.5529412031173706,
+        "tiltXRadians" : -0.049088883286171274,
+        "tiltYRadians" : -0.8835519607884987,
+        "timeNanoseconds" : 473432356321166,
+        "twistRadians" : 0,
+        "x" : 632.15234375,
+        "y" : 376.1171875
+      },
+      "event" : {
+        "pressure" : 0.5529412031173706,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.031250953703421125,
+        "tiltY" : 0.5624866481521043,
+        "timestamp" : 473432.356321166,
+        "type" : "leftMouseDragged",
+        "x" : 632.15234375,
+        "y" : 376.1171875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.6784313917160034,
+        "tiltXRadians" : -0.24544441643085635,
+        "tiltYRadians" : -0.36811868628370037,
+        "timeNanoseconds" : 473432623747375,
+        "twistRadians" : 0,
+        "x" : 648.96484375,
+        "y" : 384.4296875
+      },
+      "event" : {
+        "pressure" : 0.6784313917160034,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.15625476851710562,
+        "tiltY" : 0.23435163426618244,
+        "timestamp" : 473432.623747375,
+        "type" : "leftMouseDragged",
+        "x" : 648.96484375,
+        "y" : 384.4296875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.6352941393852234,
+        "tiltXRadians" : -1.3008554070835388,
+        "tiltYRadians" : -0.26994091971135786,
+        "timeNanoseconds" : 473432910500416,
+        "twistRadians" : 0,
+        "x" : 571.65625,
+        "y" : 396.2421875
+      },
+      "event" : {
+        "pressure" : 0.6352941393852234,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.8281502731406598,
+        "tiltY" : 0.1718497268593402,
+        "timestamp" : 473432.910500416,
+        "type" : "leftMouseDragged",
+        "x" : 571.65625,
+        "y" : 396.2421875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.5098039507865906,
+        "tiltXRadians" : -1.472666498585138,
+        "tiltYRadians" : -0.41720756956987165,
+        "timeNanoseconds" : 473433174383833,
+        "twistRadians" : 0,
+        "x" : 528.703125,
+        "y" : 380.2734375
+      },
+      "event" : {
+        "pressure" : 0.5098039507865906,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.9375286111026337,
+        "tiltY" : 0.26560258796960357,
+        "timestamp" : 473433.174383833,
+        "type" : "leftMouseDragged",
+        "x" : 528.703125,
+        "y" : 380.2734375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.5098039507865906,
+        "tiltXRadians" : -1.5217553818713094,
+        "tiltYRadians" : -0.39266312792678604,
+        "timeNanoseconds" : 473433527026916,
+        "twistRadians" : 0,
+        "x" : 536.046875,
+        "y" : 373.7109375
+      },
+      "event" : {
+        "pressure" : 0.5098039507865906,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.9687795648060549,
+        "tiltY" : 0.249977111117893,
+        "timestamp" : 473433.527026916,
+        "type" : "leftMouseDragged",
+        "x" : 536.046875,
+        "y" : 373.7109375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.545098066329956,
+        "tiltXRadians" : -0.5645221577909696,
+        "tiltYRadians" : -0.5644742194283855,
+        "timeNanoseconds" : 473433808577625,
+        "twistRadians" : 0,
+        "x" : 609.24609375,
+        "y" : 389.6796875
+      },
+      "event" : {
+        "pressure" : 0.545098066329956,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.35938596758934294,
+        "tiltY" : 0.35935544907986694,
+        "timestamp" : 473433.808577625,
+        "type" : "leftMouseDragged",
+        "x" : 609.24609375,
+        "y" : 389.6796875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.48235294222831726,
+        "tiltXRadians" : 1.1044519355762694,
+        "tiltYRadians" : -0.5890186610714712,
+        "timeNanoseconds" : 473434099857833,
+        "twistRadians" : 0,
+        "x" : 601.46484375,
+        "y" : 310.85546875
+      },
+      "event" : {
+        "pressure" : 0.48235294222831726,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.7031159398174993,
+        "tiltY" : 0.3749809259315775,
+        "timestamp" : 473434.099857833,
+        "type" : "leftMouseDragged",
+        "x" : 601.46484375,
+        "y" : 310.85546875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.45098039507865906,
+        "tiltXRadians" : 1.546251885151811,
+        "tiltYRadians" : -0.4417520112129573,
+        "timeNanoseconds" : 473434394688750,
+        "twistRadians" : 0,
+        "x" : 601.68359375,
+        "y" : 304.875
+      },
+      "event" : {
+        "pressure" : 0.45098039507865906,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.9843745231482894,
+        "tiltY" : 0.2812280648213141,
+        "timestamp" : 473434.39468875,
+        "type" : "leftMouseDragged",
+        "x" : 601.68359375,
+        "y" : 304.875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.4470588266849518,
+        "tiltXRadians" : 1.546251885151811,
+        "tiltYRadians" : -0.39266312792678604,
+        "timeNanoseconds" : 473434657349166,
+        "twistRadians" : 0,
+        "x" : 646.6171875,
+        "y" : 304.94921875
+      },
+      "event" : {
+        "pressure" : 0.4470588266849518,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.9843745231482894,
+        "tiltY" : 0.249977111117893,
+        "timestamp" : 473434.657349166,
+        "type" : "leftMouseDragged",
+        "x" : 646.6171875,
+        "y" : 304.94921875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.5921568870544434,
+        "tiltXRadians" : 0.6135631027145567,
+        "tiltYRadians" : 0.3436221830031989,
+        "timeNanoseconds" : 473434944054041,
+        "twistRadians" : 0,
+        "x" : 621.140625,
+        "y" : 340.82421875
+      },
+      "event" : {
+        "pressure" : 0.5921568870544434,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.39060640278328806,
+        "tiltY" : -0.21875667592394787,
+        "timestamp" : 473434.944054041,
+        "type" : "leftMouseDragged",
+        "x" : 621.140625,
+        "y" : 340.82421875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3960784375667572,
+        "tiltXRadians" : 0.49084089449912854,
+        "tiltYRadians" : 1.3008554070835388,
+        "timeNanoseconds" : 473435208861750,
+        "twistRadians" : 0,
+        "x" : 604.10546875,
+        "y" : 406.30859375
+      },
+      "event" : {
+        "pressure" : 0.3960784375667572,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.31247901852473525,
+        "tiltY" : -0.8281502731406598,
+        "timestamp" : 473435.20886175,
+        "type" : "leftMouseDragged",
+        "x" : 604.10546875,
+        "y" : 406.30859375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3843137323856354,
+        "tiltXRadians" : 0.39266312792678604,
+        "tiltYRadians" : 1.423577615298967,
+        "timeNanoseconds" : 473435478855833,
+        "twistRadians" : 0,
+        "x" : 735.96875,
+        "y" : 401.4921875
+      },
+      "event" : {
+        "pressure" : 0.3843137323856354,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.249977111117893,
+        "tiltY" : -0.9062776573992126,
+        "timestamp" : 473435.478855833,
+        "type" : "leftMouseDragged",
+        "x" : 735.96875,
+        "y" : 401.4921875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.37254902720451355,
+        "tiltXRadians" : 0.36811868628370037,
+        "tiltYRadians" : 1.472666498585138,
+        "timeNanoseconds" : 473435860481875,
+        "twistRadians" : 0,
+        "x" : 751.75390625,
+        "y" : 394.12890625
+      },
+      "event" : {
+        "pressure" : 0.37254902720451355,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.23435163426618244,
+        "tiltY" : -0.9375286111026337,
+        "timestamp" : 473435.860481875,
+        "type" : "leftMouseDragged",
+        "x" : 751.75390625,
+        "y" : 394.12890625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.5803921818733215,
+        "tiltXRadians" : 0.07358538656667275,
+        "tiltYRadians" : 0.3681666246462845,
+        "timeNanoseconds" : 473436160818125,
+        "twistRadians" : 0,
+        "x" : 766.5859375,
+        "y" : 255.80078125
+      },
+      "event" : {
+        "pressure" : 0.5803921818733215,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.04684591204565569,
+        "tiltY" : -0.23438215277565844,
+        "timestamp" : 473436.160818125,
+        "type" : "leftMouseDragged",
+        "x" : 766.5859375,
+        "y" : 255.80078125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.40392157435417175,
+        "tiltXRadians" : -0.07363332492925691,
+        "tiltYRadians" : -1.1044519355762694,
+        "timeNanoseconds" : 473436478891666,
+        "twistRadians" : 0,
+        "x" : 815.62890625,
+        "y" : 271.11328125
+      },
+      "event" : {
+        "pressure" : 0.40392157435417175,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.04687643055513169,
+        "tiltY" : 0.7031159398174993,
+        "timestamp" : 473436.478891666,
+        "type" : "leftMouseDragged",
+        "x" : 815.62890625,
+        "y" : 271.11328125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.4000000059604645,
+        "tiltXRadians" : -0.22089997478777074,
+        "tiltYRadians" : -1.3989852352932972,
+        "timeNanoseconds" : 473436742160375,
+        "twistRadians" : 0,
+        "x" : 822.8984375,
+        "y" : 238.8125
+      },
+      "event" : {
+        "pressure" : 0.4000000059604645,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.14062929166539506,
+        "tiltY" : 0.8906216620380261,
+        "timestamp" : 473436.742160375,
+        "type" : "leftMouseDragged",
+        "x" : 822.8984375,
+        "y" : 238.8125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3764705955982208,
+        "tiltXRadians" : -0.1963555331446851,
+        "tiltYRadians" : -1.4235296769363828,
+        "timeNanoseconds" : 473437025399333,
+        "twistRadians" : 0,
+        "x" : 829.359375,
+        "y" : 231.37109375
+      },
+      "event" : {
+        "pressure" : 0.3764705955982208,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.1250038148136845,
+        "tiltY" : 0.9062471388897366,
+        "timestamp" : 473437.025399333,
+        "type" : "leftMouseDragged",
+        "x" : 829.359375,
+        "y" : 231.37109375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.34117648005485535,
+        "tiltXRadians" : -0.4417999495755415,
+        "tiltYRadians" : -0.36811868628370037,
+        "timeNanoseconds" : 473437286450250,
+        "twistRadians" : 0,
+        "x" : 775.91015625,
+        "y" : 200.6015625
+      },
+      "event" : {
+        "pressure" : 0.34117648005485535,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.2812585833307901,
+        "tiltY" : 0.23435163426618244,
+        "timestamp" : 473437.28645025,
+        "type" : "leftMouseDragged",
+        "x" : 775.91015625,
+        "y" : 200.6015625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.48235294222831726,
+        "tiltXRadians" : 0.024496503280501486,
+        "tiltYRadians" : 0.4663443912186271,
+        "timeNanoseconds" : 473437560626333,
+        "twistRadians" : 0,
+        "x" : 759.4609375,
+        "y" : 187.984375
+      },
+      "event" : {
+        "pressure" : 0.48235294222831726,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.015594958342234566,
+        "tiltY" : -0.2968840601825007,
+        "timestamp" : 473437.560626333,
+        "type" : "leftMouseDragged",
+        "x" : 759.4609375,
+        "y" : 187.984375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.43529412150382996,
+        "tiltXRadians" : 0.36811868628370037,
+        "tiltYRadians" : 1.202677640511196,
+        "timeNanoseconds" : 473437824894041,
+        "twistRadians" : 0,
+        "x" : 648.37890625,
+        "y" : 294.08203125
+      },
+      "event" : {
+        "pressure" : 0.43529412150382996,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.23435163426618244,
+        "tiltY" : -0.7656483657338176,
+        "timestamp" : 473437.824894041,
+        "type" : "leftMouseDragged",
+        "x" : 648.37890625,
+        "y" : 294.08203125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3921568691730499,
+        "tiltXRadians" : 0.6871964276438136,
+        "tiltYRadians" : 1.5217553818713094,
+        "timeNanoseconds" : 473438091003791,
+        "twistRadians" : 0,
+        "x" : 724.953125,
+        "y" : 264.33203125
+      },
+      "event" : {
+        "pressure" : 0.3921568691730499,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.43748283333841975,
+        "tiltY" : -0.9687795648060549,
+        "timestamp" : 473438.091003791,
+        "type" : "leftMouseDragged",
+        "x" : 724.953125,
+        "y" : 264.33203125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3764705955982208,
+        "tiltXRadians" : 0.8344630775023275,
+        "tiltYRadians" : 1.546299823514395,
+        "timeNanoseconds" : 473438360104916,
+        "twistRadians" : 0,
+        "x" : 727.59765625,
+        "y" : 229.55078125
+      },
+      "event" : {
+        "pressure" : 0.3764705955982208,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.5312356944486831,
+        "tiltY" : -0.9844050416577654,
+        "timestamp" : 473438.360104916,
+        "type" : "leftMouseDragged",
+        "x" : 727.59765625,
+        "y" : 229.55078125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.43921568989753723,
+        "tiltXRadians" : 0.7608297525730706,
+        "tiltYRadians" : 1.2272220821542819,
+        "timeNanoseconds" : 473438624894208,
+        "twistRadians" : 0,
+        "x" : 713.0625,
+        "y" : 209.86328125
+      },
+      "event" : {
+        "pressure" : 0.43921568989753723,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.48435926389355144,
+        "tiltY" : -0.7812738425855281,
+        "timestamp" : 473438.624894208,
+        "type" : "leftMouseDragged",
+        "x" : 713.0625,
+        "y" : 209.86328125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.4117647111415863,
+        "tiltXRadians" : 1.276263027077869,
+        "tiltYRadians" : 0.9817776657234254,
+        "timeNanoseconds" : 473438896868166,
+        "twistRadians" : 0,
+        "x" : 701.75390625,
+        "y" : 130.81640625
+      },
+      "event" : {
+        "pressure" : 0.4117647111415863,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.8124942777794733,
+        "tiltY" : -0.6250190740684225,
+        "timestamp" : 473438.896868166,
+        "type" : "leftMouseDragged",
+        "x" : 701.75390625,
+        "y" : 130.81640625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.32549020648002625,
+        "tiltXRadians" : 1.472618560222554,
+        "tiltYRadians" : 0.539977716147884,
+        "timeNanoseconds" : 473439161050666,
+        "twistRadians" : 0,
+        "x" : 663.35546875,
+        "y" : 82.32421875
+      },
+      "event" : {
+        "pressure" : 0.32549020648002625,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.9374980925931578,
+        "tiltY" : -0.3437604907376324,
+        "timestamp" : 473439.161050666,
+        "type" : "leftMouseDragged",
+        "x" : 663.35546875,
+        "y" : 82.32421875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.33725491166114807,
+        "tiltXRadians" : 1.4235296769363828,
+        "tiltYRadians" : 0.22089997478777074,
+        "timeNanoseconds" : 473439426932791,
+        "twistRadians" : 0,
+        "x" : 567.54296875,
+        "y" : 56.8046875
+      },
+      "event" : {
+        "pressure" : 0.33725491166114807,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.9062471388897366,
+        "tiltY" : -0.14062929166539506,
+        "timestamp" : 473439.426932791,
+        "type" : "leftMouseDragged",
+        "x" : 567.54296875,
+        "y" : 56.8046875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3529411852359772,
+        "tiltXRadians" : 1.3744407936502114,
+        "tiltYRadians" : 0.024544441643085637,
+        "timeNanoseconds" : 473439691885250,
+        "twistRadians" : 0,
+        "x" : 345.9609375,
+        "y" : 55.125
+      },
+      "event" : {
+        "pressure" : 0.3529411852359772,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.8749961851863155,
+        "tiltY" : -0.015625476851710562,
+        "timestamp" : 473439.69188525,
+        "type" : "leftMouseDragged",
+        "x" : 345.9609375,
+        "y" : 55.125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.4588235318660736,
+        "tiltXRadians" : 0.31902980299752914,
+        "tiltYRadians" : -0.19630759478210094,
+        "timeNanoseconds" : 473439964502791,
+        "twistRadians" : 0,
+        "x" : 200.88671875,
+        "y" : 19.46875
+      },
+      "event" : {
+        "pressure" : 0.4588235318660736,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.20310068056276132,
+        "tiltY" : 0.1249732963042085,
+        "timestamp" : 473439.964502791,
+        "type" : "leftMouseDragged",
+        "x" : 200.88671875,
+        "y" : 19.46875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3490196168422699,
+        "tiltXRadians" : -0.9081443407941685,
+        "tiltYRadians" : -0.12267426985284403,
+        "timeNanoseconds" : 473440226527916,
+        "twistRadians" : 0,
+        "x" : 176.36328125,
+        "y" : 48.5625
+      },
+      "event" : {
+        "pressure" : 0.3490196168422699,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.5781426435132908,
+        "tiltY" : 0.07809686574907682,
+        "timestamp" : 473440.226527916,
+        "type" : "leftMouseDragged",
+        "x" : 176.36328125,
+        "y" : 48.5625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3333333432674408,
+        "tiltXRadians" : -1.3744887320127956,
+        "tiltYRadians" : -0.1717631531390153,
+        "timeNanoseconds" : 473440488316958,
+        "twistRadians" : 0,
+        "x" : 140.60546875,
+        "y" : 39.66796875
+      },
+      "event" : {
+        "pressure" : 0.3333333432674408,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.8750267036957915,
+        "tiltY" : 0.10934781945249794,
+        "timestamp" : 473440.488316958,
+        "type" : "leftMouseDragged",
+        "x" : 140.60546875,
+        "y" : 39.66796875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3333333432674408,
+        "tiltXRadians" : -1.4972109402282239,
+        "tiltYRadians" : -0.4417520112129573,
+        "timeNanoseconds" : 473440760171625,
+        "twistRadians" : 0,
+        "x" : 200.22265625,
+        "y" : 143.140625
+      },
+      "event" : {
+        "pressure" : 0.3333333432674408,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.9531540879543443,
+        "tiltY" : 0.2812280648213141,
+        "timestamp" : 473440.760171625,
+        "type" : "leftMouseDragged",
+        "x" : 200.22265625,
+        "y" : 143.140625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3607843220233917,
+        "tiltXRadians" : -0.9817776657234254,
+        "tiltYRadians" : -1.3989852352932972,
+        "timeNanoseconds" : 473441027631750,
+        "twistRadians" : 0,
+        "x" : 258.15234375,
+        "y" : 270.16796875
+      },
+      "event" : {
+        "pressure" : 0.3607843220233917,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.6250190740684225,
+        "tiltY" : 0.8906216620380261,
+        "timestamp" : 473441.02763175,
+        "type" : "leftMouseDragged",
+        "x" : 258.15234375,
+        "y" : 270.16796875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3450980484485626,
+        "tiltXRadians" : -0.049088883286171274,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441190342958,
+        "twistRadians" : 0,
+        "x" : 303.23046875,
+        "y" : 246.7578125
+      },
+      "event" : {
+        "pressure" : 0.3450980484485626,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.031250953703421125,
+        "tiltY" : 1,
+        "timestamp" : 473441.190342958,
+        "type" : "leftMouseDragged",
+        "x" : 303.23046875,
+        "y" : 246.7578125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3529411852359772,
+        "tiltXRadians" : 0,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441210158000,
+        "twistRadians" : 0,
+        "x" : 304.7734375,
+        "y" : 248.4375
+      },
+      "event" : {
+        "pressure" : 0.3529411852359772,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0,
+        "tiltY" : 1,
+        "timestamp" : 473441.210158,
+        "type" : "leftMouseDragged",
+        "x" : 304.7734375,
+        "y" : 248.4375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.35686275362968445,
+        "tiltXRadians" : 0,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441227076958,
+        "twistRadians" : 0,
+        "x" : 304.921875,
+        "y" : 251.42578125
+      },
+      "event" : {
+        "pressure" : 0.35686275362968445,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0,
+        "tiltY" : 1,
+        "timestamp" : 473441.227076958,
+        "type" : "leftMouseDragged",
+        "x" : 304.921875,
+        "y" : 251.42578125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.35686275362968445,
+        "tiltXRadians" : 0.04904094492358712,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441250419625,
+        "twistRadians" : 0,
+        "x" : 304.7734375,
+        "y" : 252.2265625
+      },
+      "event" : {
+        "pressure" : 0.35686275362968445,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.03122043519394513,
+        "tiltY" : 1,
+        "timestamp" : 473441.250419625,
+        "type" : "leftMouseDragged",
+        "x" : 304.7734375,
+        "y" : 252.2265625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.35686275362968445,
+        "tiltXRadians" : 0.04904094492358712,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441264116208,
+        "twistRadians" : 0,
+        "x" : 301.69140625,
+        "y" : 258.5703125
+      },
+      "event" : {
+        "pressure" : 0.35686275362968445,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.03122043519394513,
+        "tiltY" : 1,
+        "timestamp" : 473441.264116208,
+        "type" : "leftMouseDragged",
+        "x" : 301.69140625,
+        "y" : 258.5703125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.35686275362968445,
+        "tiltXRadians" : 0.12267426985284403,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441281080791,
+        "twistRadians" : 0,
+        "x" : 299.78125,
+        "y" : 261.05078125
+      },
+      "event" : {
+        "pressure" : 0.35686275362968445,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.07809686574907682,
+        "tiltY" : 1,
+        "timestamp" : 473441.281080791,
+        "type" : "leftMouseDragged",
+        "x" : 299.78125,
+        "y" : 261.05078125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.35686275362968445,
+        "tiltXRadians" : 0.22085203642518658,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441298134625,
+        "twistRadians" : 0,
+        "x" : 298.23828125,
+        "y" : 263.23828125
+      },
+      "event" : {
+        "pressure" : 0.35686275362968445,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.14059877315591907,
+        "tiltY" : 1,
+        "timestamp" : 473441.298134625,
+        "type" : "leftMouseDragged",
+        "x" : 298.23828125,
+        "y" : 263.23828125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.35686275362968445,
+        "tiltXRadians" : 0.26994091971135786,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441314229166,
+        "twistRadians" : 0,
+        "x" : 297.2109375,
+        "y" : 265.20703125
+      },
+      "event" : {
+        "pressure" : 0.35686275362968445,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.1718497268593402,
+        "tiltY" : 1,
+        "timestamp" : 473441.314229166,
+        "type" : "leftMouseDragged",
+        "x" : 297.2109375,
+        "y" : 265.20703125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.35686275362968445,
+        "tiltXRadians" : 0.34357424464061476,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441327340541,
+        "twistRadians" : 0,
+        "x" : 296.91796875,
+        "y" : 266.08203125
+      },
+      "event" : {
+        "pressure" : 0.35686275362968445,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.21872615741447188,
+        "tiltY" : 1,
+        "timestamp" : 473441.327340541,
+        "type" : "leftMouseDragged",
+        "x" : 296.91796875,
+        "y" : 266.08203125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.33725491166114807,
+        "tiltXRadians" : 0.6135631027145567,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441391549208,
+        "twistRadians" : 0,
+        "x" : 297.28515625,
+        "y" : 266.2265625
+      },
+      "event" : {
+        "pressure" : 0.33725491166114807,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.39060640278328806,
+        "tiltY" : 1,
+        "timestamp" : 473441.391549208,
+        "type" : "leftMouseDragged",
+        "x" : 297.28515625,
+        "y" : 266.2265625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3333333432674408,
+        "tiltXRadians" : 0.6381075443576424,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441397718208,
+        "twistRadians" : 0,
+        "x" : 298.01953125,
+        "y" : 265.7890625
+      },
+      "event" : {
+        "pressure" : 0.3333333432674408,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.4062318796349986,
+        "tiltY" : 1,
+        "timestamp" : 473441.397718208,
+        "type" : "leftMouseDragged",
+        "x" : 298.01953125,
+        "y" : 265.7890625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3333333432674408,
+        "tiltXRadians" : 0.6871964276438136,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441414792875,
+        "twistRadians" : 0,
+        "x" : 300.6640625,
+        "y" : 265.3515625
+      },
+      "event" : {
+        "pressure" : 0.3333333432674408,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.43748283333841975,
+        "tiltY" : 1,
+        "timestamp" : 473441.414792875,
+        "type" : "leftMouseDragged",
+        "x" : 300.6640625,
+        "y" : 265.3515625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3333333432674408,
+        "tiltXRadians" : 0.736285310929985,
+        "tiltYRadians" : -1.5707963267948966,
+        "timeNanoseconds" : 473441428070833,
+        "twistRadians" : 0,
+        "x" : 303.3046875,
+        "y" : 265.3515625
+      },
+      "event" : {
+        "pressure" : 0.3333333432674408,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.4687337870418409,
+        "tiltY" : 1,
+        "timestamp" : 473441.428070833,
+        "type" : "leftMouseDragged",
+        "x" : 303.3046875,
+        "y" : 265.3515625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.32549020648002625,
+        "tiltXRadians" : 1.1044519355762694,
+        "tiltYRadians" : -1.4971630018656397,
+        "timeNanoseconds" : 473441547441875,
+        "twistRadians" : 0,
+        "x" : 352.3515625,
+        "y" : 273.95703125
+      },
+      "event" : {
+        "pressure" : 0.32549020648002625,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.7031159398174993,
+        "tiltY" : 0.9531235694448683,
+        "timestamp" : 473441.547441875,
+        "type" : "leftMouseDragged",
+        "x" : 352.3515625,
+        "y" : 273.95703125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.32156863808631897,
+        "tiltXRadians" : 1.3744407936502114,
+        "tiltYRadians" : -1.0799074939331839,
+        "timeNanoseconds" : 473441814804666,
+        "twistRadians" : 0,
+        "x" : 474.7421875,
+        "y" : 266.08203125
+      },
+      "event" : {
+        "pressure" : 0.32156863808631897,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.8749961851863155,
+        "tiltY" : 0.6874904629657888,
+        "timestamp" : 473441.814804666,
+        "type" : "leftMouseDragged",
+        "x" : 474.7421875,
+        "y" : 266.08203125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.32156863808631897,
+        "tiltXRadians" : 1.3498963520071259,
+        "tiltYRadians" : -0.6135631027145567,
+        "timeNanoseconds" : 473442081540291,
+        "twistRadians" : 0,
+        "x" : 513.06640625,
+        "y" : 368.6796875
+      },
+      "event" : {
+        "pressure" : 0.32156863808631897,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.8593707083346049,
+        "tiltY" : 0.39060640278328806,
+        "timestamp" : 473442.081540291,
+        "type" : "leftMouseDragged",
+        "x" : 513.06640625,
+        "y" : 368.6796875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.3764705955982208,
+        "tiltXRadians" : 0.9817297273608413,
+        "tiltYRadians" : 0.17181109150159946,
+        "timeNanoseconds" : 473442348409750,
+        "twistRadians" : 0,
+        "x" : 526.8671875,
+        "y" : 399.3046875
+      },
+      "event" : {
+        "pressure" : 0.3764705955982208,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.6249885555589465,
+        "tiltY" : -0.10937833796197394,
+        "timestamp" : 473442.34840975,
+        "type" : "leftMouseDragged",
+        "x" : 526.8671875,
+        "y" : 399.3046875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.26274511218070984,
+        "tiltXRadians" : 0.24539647806827222,
+        "tiltYRadians" : 1.3008554070835388,
+        "timeNanoseconds" : 473442614678083,
+        "twistRadians" : 0,
+        "x" : 387.078125,
+        "y" : 482.5078125
+      },
+      "event" : {
+        "pressure" : 0.26274511218070984,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.15622425000762963,
+        "tiltY" : -0.8281502731406598,
+        "timestamp" : 473442.614678083,
+        "type" : "leftMouseDragged",
+        "x" : 387.078125,
+        "y" : 482.5078125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "End",
+        "pressure" : 0,
+        "tiltXRadians" : -0.6872443660063978,
+        "tiltYRadians" : 1.546299823514395,
+        "timeNanoseconds" : 473442853696458,
+        "twistRadians" : 0,
+        "x" : 423.93359375,
+        "y" : 519.0390625
+      },
+      "event" : {
+        "pressure" : 0,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.43751335184789575,
+        "tiltY" : -0.9844050416577654,
+        "timestamp" : 473442.853696458,
+        "type" : "leftMouseUp",
+        "x" : 423.93359375,
+        "y" : 519.0390625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Begin",
+        "pressure" : 0.007843137718737125,
+        "tiltXRadians" : -0.7117888076494835,
+        "tiltYRadians" : 1.546299823514395,
+        "timeNanoseconds" : 473442992958416,
+        "twistRadians" : 0,
+        "x" : 438.83984375,
+        "y" : 524.7265625
+      },
+      "event" : {
+        "pressure" : 0.007843137718737125,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.4531388286996063,
+        "tiltY" : -0.9844050416577654,
+        "timestamp" : 473442.992958416,
+        "type" : "leftMouseDown",
+        "x" : 438.83984375,
+        "y" : 524.7265625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.20000000298023224,
+        "tiltXRadians" : -0.5154332745047984,
+        "tiltYRadians" : 1.546299823514395,
+        "timeNanoseconds" : 473443065269708,
+        "twistRadians" : 0,
+        "x" : 445.59375,
+        "y" : 521.8828125
+      },
+      "event" : {
+        "pressure" : 0.20000000298023224,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : -0.3281350138859218,
+        "tiltY" : -0.9844050416577654,
+        "timestamp" : 473443.065269708,
+        "type" : "leftMouseDragged",
+        "x" : 445.59375,
+        "y" : 521.8828125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.24705882370471954,
+        "tiltXRadians" : 0.8344630775023275,
+        "tiltYRadians" : 1.546299823514395,
+        "timeNanoseconds" : 473443375137541,
+        "twistRadians" : 0,
+        "x" : 521.140625,
+        "y" : 466.1015625
+      },
+      "event" : {
+        "pressure" : 0.24705882370471954,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.5312356944486831,
+        "tiltY" : -0.9844050416577654,
+        "timestamp" : 473443.375137541,
+        "type" : "leftMouseDragged",
+        "x" : 521.140625,
+        "y" : 466.1015625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "End",
+        "pressure" : 0,
+        "tiltXRadians" : 1.0308186106470125,
+        "tiltYRadians" : 1.546299823514395,
+        "timeNanoseconds" : 473443454087583,
+        "twistRadians" : 0,
+        "x" : 519.671875,
+        "y" : 473.90234375
+      },
+      "event" : {
+        "pressure" : 0,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.6562395092623676,
+        "tiltY" : -0.9844050416577654,
+        "timestamp" : 473443.454087583,
+        "type" : "leftMouseUp",
+        "x" : 519.671875,
+        "y" : 473.90234375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Begin",
+        "pressure" : 0.027450980618596077,
+        "tiltXRadians" : 1.2271741437916976,
+        "tiltYRadians" : 1.546299823514395,
+        "timeNanoseconds" : 473443586323500,
+        "twistRadians" : 0,
+        "x" : 520.1875,
+        "y" : 473.7578125
+      },
+      "event" : {
+        "pressure" : 0.027450980618596077,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.7812433240760521,
+        "tiltY" : -0.9844050416577654,
+        "timestamp" : 473443.5863235,
+        "type" : "leftMouseDown",
+        "x" : 520.1875,
+        "y" : 473.7578125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.15294118225574493,
+        "tiltXRadians" : 1.0308186106470125,
+        "tiltYRadians" : 1.546299823514395,
+        "timeNanoseconds" : 473443761677583,
+        "twistRadians" : 0,
+        "x" : 540.0859375,
+        "y" : 472.4453125
+      },
+      "event" : {
+        "pressure" : 0.15294118225574493,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.6562395092623676,
+        "tiltY" : -0.9844050416577654,
+        "timestamp" : 473443.761677583,
+        "type" : "leftMouseDragged",
+        "x" : 540.0859375,
+        "y" : 472.4453125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.37254902720451355,
+        "tiltXRadians" : 0.8590075191454131,
+        "tiltYRadians" : 1.276310965440453,
+        "timeNanoseconds" : 473444031342458,
+        "twistRadians" : 0,
+        "x" : 584.0625,
+        "y" : 479.58984375
+      },
+      "event" : {
+        "pressure" : 0.37254902720451355,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.5468611713003937,
+        "tiltY" : -0.8125247962889492,
+        "timestamp" : 473444.031342458,
+        "type" : "leftMouseDragged",
+        "x" : 584.0625,
+        "y" : 479.58984375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.4313725531101227,
+        "tiltXRadians" : 1.0308186106470125,
+        "tiltYRadians" : 0.9326887824372542,
+        "timeNanoseconds" : 473444296582416,
+        "twistRadians" : 0,
+        "x" : 616.29296875,
+        "y" : 485.64453125
+      },
+      "event" : {
+        "pressure" : 0.4313725531101227,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.6562395092623676,
+        "tiltY" : -0.5937681203650014,
+        "timestamp" : 473444.296582416,
+        "type" : "leftMouseDragged",
+        "x" : 616.29296875,
+        "y" : 485.64453125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.4745098054409027,
+        "tiltXRadians" : 0.39266312792678604,
+        "tiltYRadians" : -0.19630759478210094,
+        "timeNanoseconds" : 473444615996916,
+        "twistRadians" : 0,
+        "x" : 640.81640625,
+        "y" : 429.859375
+      },
+      "event" : {
+        "pressure" : 0.4745098054409027,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.249977111117893,
+        "tiltY" : 0.1249732963042085,
+        "timestamp" : 473444.615996916,
+        "type" : "leftMouseDragged",
+        "x" : 640.81640625,
+        "y" : 429.859375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.46666666865348816,
+        "tiltXRadians" : 0,
+        "tiltYRadians" : -0.26994091971135786,
+        "timeNanoseconds" : 473444896006083,
+        "twistRadians" : 0,
+        "x" : 585.97265625,
+        "y" : 414.03515625
+      },
+      "event" : {
+        "pressure" : 0.46666666865348816,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0,
+        "tiltY" : 0.1718497268593402,
+        "timestamp" : 473444.896006083,
+        "type" : "leftMouseDragged",
+        "x" : 585.97265625,
+        "y" : 414.03515625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.5647059082984924,
+        "tiltXRadians" : 0.07358538656667275,
+        "tiltYRadians" : -0.24539647806827222,
+        "timeNanoseconds" : 473445166271125,
+        "twistRadians" : 0,
+        "x" : 626.94140625,
+        "y" : 411.12109375
+      },
+      "event" : {
+        "pressure" : 0.5647059082984924,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.04684591204565569,
+        "tiltY" : 0.15622425000762963,
+        "timestamp" : 473445.166271125,
+        "type" : "leftMouseDragged",
+        "x" : 626.94140625,
+        "y" : 411.12109375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.5058823823928833,
+        "tiltXRadians" : 0.024496503280501486,
+        "tiltYRadians" : -0.12267426985284403,
+        "timeNanoseconds" : 473445437837875,
+        "twistRadians" : 0,
+        "x" : 669.81640625,
+        "y" : 457.93359375
+      },
+      "event" : {
+        "pressure" : 0.5058823823928833,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.015594958342234566,
+        "tiltY" : 0.07809686574907682,
+        "timestamp" : 473445.437837875,
+        "type" : "leftMouseDragged",
+        "x" : 669.81640625,
+        "y" : 457.93359375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.615686297416687,
+        "tiltXRadians" : 0.1717631531390153,
+        "tiltYRadians" : -0.12267426985284403,
+        "timeNanoseconds" : 473445884408125,
+        "twistRadians" : 0,
+        "x" : 677.37890625,
+        "y" : 455.1640625
+      },
+      "event" : {
+        "pressure" : 0.615686297416687,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.10934781945249794,
+        "tiltY" : 0.07809686574907682,
+        "timestamp" : 473445.884408125,
+        "type" : "leftMouseDragged",
+        "x" : 677.37890625,
+        "y" : 455.1640625
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.5803921818733215,
+        "tiltXRadians" : 0.736285310929985,
+        "tiltYRadians" : -0.2944853613544435,
+        "timeNanoseconds" : 473446149451625,
+        "twistRadians" : 0,
+        "x" : 669.5234375,
+        "y" : 509.48828125
+      },
+      "event" : {
+        "pressure" : 0.5803921818733215,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.4687337870418409,
+        "tiltY" : 0.18747520371105075,
+        "timestamp" : 473446.149451625,
+        "type" : "leftMouseDragged",
+        "x" : 669.5234375,
+        "y" : 509.48828125
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Update",
+        "pressure" : 0.4901960790157318,
+        "tiltXRadians" : 1.1780852605055263,
+        "tiltYRadians" : -0.36811868628370037,
+        "timeNanoseconds" : 473446494036541,
+        "twistRadians" : 0,
+        "x" : 699.9921875,
+        "y" : 484.40234375
+      },
+      "event" : {
+        "pressure" : 0.4901960790157318,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.749992370372631,
+        "tiltY" : 0.23435163426618244,
+        "timestamp" : 473446.494036541,
+        "type" : "leftMouseDragged",
+        "x" : 699.9921875,
+        "y" : 484.40234375
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "End",
+        "pressure" : 0,
+        "tiltXRadians" : 1.202629702148612,
+        "tiltYRadians" : -0.34357424464061476,
+        "timeNanoseconds" : 473446572240625,
+        "twistRadians" : 0,
+        "x" : 701.09375,
+        "y" : 478.42578125
+      },
+      "event" : {
+        "pressure" : 0,
+        "rotation" : 0,
+        "subtype" : "tabletPoint",
+        "tiltX" : 0.7656178472243416,
+        "tiltY" : 0.21872615741447188,
+        "timestamp" : 473446.572240625,
+        "type" : "leftMouseUp",
+        "x" : 701.09375,
+        "y" : 478.42578125
+      }
+    },
+    {
+      "capabilities" : 49,
+      "event" : {
+        "capabilityMask" : 6087,
+        "pointerType" : "pen",
+        "type" : "tabletProximity"
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Begin",
+        "pressure" : 0,
+        "tiltXRadians" : 0,
+        "tiltYRadians" : 0,
+        "timeNanoseconds" : 473449706987666,
+        "twistRadians" : 0,
+        "x" : 20.45703125,
+        "y" : -8.26171875
+      },
+      "event" : {
+        "pressure" : 0,
+        "rotation" : 0,
+        "subtype" : "mouseEvent",
+        "tiltX" : 0,
+        "tiltY" : 0,
+        "timestamp" : 473449.706987666,
+        "type" : "leftMouseDown",
+        "x" : 20.45703125,
+        "y" : -8.26171875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "End",
+        "pressure" : 0,
+        "tiltXRadians" : 0,
+        "tiltYRadians" : 0,
+        "timeNanoseconds" : 473449716003833,
+        "twistRadians" : 0,
+        "x" : 20.45703125,
+        "y" : -8.26171875
+      },
+      "event" : {
+        "pressure" : 0,
+        "rotation" : 0,
+        "subtype" : "mouseEvent",
+        "tiltX" : 0,
+        "tiltY" : 0,
+        "timestamp" : 473449.716003833,
+        "type" : "leftMouseUp",
+        "x" : 20.45703125,
+        "y" : -8.26171875
+      }
+    },
+    {
+      "captured" : {
+        "eraser" : false,
+        "kind" : "Begin",
+        "pressure" : 0,
+        "tiltXRadians" : 0,
+        "tiltYRadians" : 0,
+        "timeNanoseconds" : 473450657993291,
+        "twistRadians" : 0,
+        "x" : 17.765625,
+        "y" : -11.6484375
+      },
+      "event" : {
+        "pressure" : 0,
+        "rotation" : 0,
+        "subtype" : "mouseEvent",
+        "tiltX" : 0,
+        "tiltY" : 0,
+        "timestamp" : 473450.657993291,
+        "type" : "leftMouseDown",
+        "x" : 17.765625,
+        "y" : -11.6484375
+      }
+    }
+  ],
+  "source" : "Wacom Cintiq 16"
+}

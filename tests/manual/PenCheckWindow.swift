@@ -2,14 +2,70 @@
  * The window, hardware description and event recording of the manual pen check.
  *
  * pen_check.cpp drives LightPHI and judges what it delivers. This file only gives the pen somewhere
- * to draw, says which machine and tablet the numbers came from, and records the raw AppKit events so
- * a real session can be replayed later as a fixture.
+ * to draw, shows the strokes so the person sees the pen is read, says which machine and tablet the
+ * numbers came from, and records the raw AppKit events so a real session can be replayed later as a
+ * fixture.
  */
 import AppKit
 import LightPHIMacOSCapture
 
+/// Draws each stroke as LightPHI translates it, thicker with pressure, and a short line from the tip
+/// towards where the top of the pen leans. It is feedback for the person only: the check judges
+/// what LightPHI delivers.
+private final class StrokeView: NSView {
+    private struct Segment {
+        let from: CGPoint
+        let to: CGPoint
+        let width: CGFloat
+        let eraser: Bool
+    }
+
+    private var segments: [Segment] = []
+    private var last: CGPoint?
+    private var tip: (at: CGPoint, tilt: CGPoint)?
+
+    override var isFlipped: Bool { true }
+
+    func add(_ captured: CapturedEvent) {
+        let point = CGPoint(x: captured.X, y: captured.Y)
+        if captured.Kind == .Update, let last {
+            segments.append(Segment(from: last, to: point, width: 1 + (12 * captured.Pressure),
+                                    eraser: captured.Eraser))
+        }
+        last = captured.Kind == .End ? nil : point
+        // Points 40 view units along the lean at full tilt; zero when the pen is upright.
+        let reach = 40 / (Double.pi / 2)
+        tip = captured.Kind == .End
+            ? nil : (point, CGPoint(x: captured.TiltXRadians * reach, y: captured.TiltYRadians * reach))
+        needsDisplay = true
+    }
+
+    override func draw(_: NSRect) {
+        NSColor.white.setFill()
+        bounds.fill()
+        for segment in segments {
+            (segment.eraser ? NSColor.systemRed : NSColor.black).setStroke()
+            let path = NSBezierPath()
+            path.lineWidth = segment.width
+            path.lineCapStyle = .round
+            path.move(to: segment.from)
+            path.line(to: segment.to)
+            path.stroke()
+        }
+        if let tip {
+            NSColor.systemBlue.setStroke()
+            let path = NSBezierPath()
+            path.lineWidth = 3
+            path.move(to: tip.at)
+            path.line(to: CGPoint(x: tip.at.x + tip.tilt.x, y: tip.at.y + tip.tilt.y))
+            path.stroke()
+        }
+    }
+}
+
 private final class PenCheckSession: NSObject, NSWindowDelegate {
     let window: NSWindow
+    let strokes = StrokeView()
     let recordPath: String?
     var monitor: Any?
     var entries: [AppKitEventFixture.Entry] = []
@@ -23,6 +79,7 @@ private final class PenCheckSession: NSObject, NSWindowDelegate {
         super.init()
         window.title = "LightPHI pen check: follow docs/MANUAL_CHECKS.md, then close this window"
         window.delegate = self
+        window.contentView = strokes
         window.isReleasedWhenClosed = false
         window.center()
     }
@@ -48,6 +105,9 @@ private final class PenCheckSession: NSObject, NSWindowDelegate {
             return
         }
         let expected = event.type == .tabletProximity ? nil : capturedEvent(from: event, at: location, eraser: eraser)
+        if let expected, event.window == window {
+            strokes.add(expected)
+        }
         entries.append(AppKitEventFixture.Entry(
             event: recorded,
             capabilities: event.type == .tabletProximity

@@ -112,8 +112,8 @@ down, drag, up, and cancellation events. Application deactivation also cancels
 the active contact.
 
 Before crossing into C++, Swift converts the event timestamp to nanoseconds,
-pressure to the AppKit normalized value, tilt to radians in `[-pi/2, pi/2]`,
-and rotation from degrees to radians. The shared C++ core clamps pressure and
+pressure to the AppKit normalized value, tilt to radians in `[-pi/2, pi/2]`
+with its y turned to grow downwards like the position's, and rotation from degrees to radians. The shared C++ core clamps pressure and
 tilt, assigns identities and sequence numbers, and retains deliveries in fixed
 storage. `DeliveryResult::Busy` leaves the exact queue slot for retry.
 `Rejected` abandons the contact. Queue exhaustion reports

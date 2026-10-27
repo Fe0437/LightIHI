@@ -75,7 +75,8 @@ public func capturedEvent(from event: NSEvent, at location: CGPoint, eraser: Boo
     }
     captured.Pressure = Double(event.pressure)
     captured.TiltXRadians = event.tilt.x * (.pi / 2.0)
-    captured.TiltYRadians = event.tilt.y * (.pi / 2.0)
+    // AppKit's tilt y grows towards the top of the screen; the location's y grows downwards.
+    captured.TiltYRadians = -event.tilt.y * (.pi / 2.0)
     captured.TwistRadians = Double(event.rotation) * (.pi / 180.0)
     captured.Eraser = eraser
     return captured
