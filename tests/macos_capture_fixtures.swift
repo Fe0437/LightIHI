@@ -19,7 +19,7 @@ private func close(_ left: Double, _ right: Double, _ tolerance: Double) -> Bool
 }
 
 private func matches(_ actual: CapturedEvent, _ expected: AppKitEventFixture.Captured) -> Bool {
-    let kinds: [String: CapturedEventKind] = ["Begin": .Begin, "Update": .Update, "End": .End]
+    let kinds: [String: CapturedEventKind] = ["Begin": .Begin, "Update": .Update, "End": .End, "Hover": .Hover]
     let time = actual.TimeNanoseconds > expected.timeNanoseconds
         ? actual.TimeNanoseconds - expected.timeNanoseconds : expected.timeNanoseconds - actual.TimeNanoseconds
     return actual.Kind == kinds[expected.kind] && actual.X == expected.x && actual.Y == expected.y

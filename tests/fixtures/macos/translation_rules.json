@@ -8,7 +8,31 @@
         "pointerType": "pen",
         "capabilityMask": 1408
       },
-      "capabilities": 49
+      "capabilities": 305
+    },
+    {
+      "event": {
+        "type": "mouseMoved",
+        "subtype": "tabletPoint",
+        "x": 8,
+        "y": 18,
+        "pressure": 0,
+        "tiltX": 0.5,
+        "tiltY": -0.5,
+        "rotation": 30,
+        "timestamp": 1.5
+      },
+      "captured": {
+        "kind": "Hover",
+        "x": 8,
+        "y": 18,
+        "timeNanoseconds": 1500000000,
+        "pressure": 0,
+        "tiltXRadians": 0.7853981633974483,
+        "tiltYRadians": 0.7853981633974483,
+        "twistRadians": 0.5235987755982988,
+        "eraser": false
+      }
     },
     {
       "event": {
@@ -88,7 +112,7 @@
         "pointerType": "eraser",
         "capabilityMask": 9216
       },
-      "capabilities": 209
+      "capabilities": 465
     },
     {
       "event": {
@@ -120,7 +144,7 @@
         "pointerType": "pen",
         "capabilityMask": 1024
       },
-      "capabilities": 17
+      "capabilities": 273
     },
     {
       "event": {

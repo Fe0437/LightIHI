@@ -56,7 +56,7 @@ export namespace lightphi::input
     enum class InputSourceCreationError : std::uint8_t
     {
         InvalidDescriptor, ///< A fixed queue bound is zero or exceeds its hard limit.
-        OutOfMemory        ///< Fixed delivery storage could not be allocated.
+        OutOfMemory,       ///< Fixed delivery storage could not be allocated.
     };
 
     /** {brief} Human-readable explanation for one input source creation error. */
@@ -101,7 +101,7 @@ export namespace lightphi::input
         };
         using Implementation = std::unique_ptr<InputSourceImplementation, ImplementationDeleter>;
 
-        explicit InputSource(Implementation implementation) noexcept;
+        explicit InputSource(Implementation &&implementation) noexcept;
 
         Implementation _implementation;
     };

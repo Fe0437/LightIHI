@@ -23,3 +23,13 @@ function(lightphi_configure_target target)
     endif()
   endif()
 endfunction()
+
+# A program is one folder: every C++ source in it, so adding a file to the folder never changes the
+# build. `folder` is relative to the calling CMakeLists.txt.
+function(lightphi_add_program target folder)
+  file(GLOB sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${folder}/*.cpp")
+  if(NOT sources)
+    message(FATAL_ERROR "[LightPHI] ${target} has no source under ${folder}")
+  endif()
+  add_executable(${target} ${sources})
+endfunction()

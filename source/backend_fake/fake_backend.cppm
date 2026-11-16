@@ -82,7 +82,7 @@ export namespace lightphi::input::fake
         };
         using Implementation = std::unique_ptr<FakeInputSourceImplementation, ImplementationDeleter>;
 
-        explicit FakeInputSource(Implementation implementation) noexcept;
+        explicit FakeInputSource(Implementation &&implementation) noexcept;
 
         Implementation _implementation;
     };

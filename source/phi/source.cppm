@@ -29,23 +29,27 @@ export namespace lightphi::input
         friend constexpr bool operator==(ContactId, ContactId) = default;
     };
 
-    /** {brief} Lifecycle position of one delivered contact batch. */
+    /** {brief} Lifecycle position of one delivered batch: in a contact, or above the surface between contacts. */
     enum class ContactPhase : std::uint8_t
     {
         Begin,  ///< Opens a new contact and carries at least one sample.
         Update, ///< Extends the active contact and carries at least one sample.
         End,    ///< Closes the active contact and may carry a final sample.
-        Cancel  ///< Abandons the active contact and carries no samples.
+        Cancel, ///< Abandons the active contact and carries no samples.
+        Hover,  ///< Carries positions above the surface, outside any contact: at least one sample, each hovering.
+        Leave,  ///< Says the pen left the surface's reach, or the pointer left the window; carries no samples.
     };
 
     /** {brief} Highest defined contact phase, used to reject invented values. */
-    inline constexpr ContactPhase LastContactPhase{ContactPhase::Cancel};
+    inline constexpr ContactPhase LastContactPhase{ContactPhase::Leave};
 
     /**
      * {brief} One ordered delivery borrowed for the duration of a receiver call.
      *
      * BatchOrdinal increases strictly within a contact. Begin and Update are nonempty. Cancel is
-     * empty. End may contain one final run. One source has at most one active contact.
+     * empty. End may contain one final run. One source has at most one active contact. Hover and Leave
+     * name no contact and arrive only while none is open; a source without the Hover capability sends
+     * neither.
      */
     struct InputBatch
     {
@@ -60,7 +64,7 @@ export namespace lightphi::input
     {
         Accepted, ///< The receiver consumed the borrowed batch.
         Busy,     ///< The source must not wait and may retry the exact batch.
-        Rejected  ///< The source abandons the active contact.
+        Rejected, ///< The source abandons the active contact.
     };
 
     /** {brief} Why a source could not start or stopped unexpectedly. */
@@ -69,7 +73,7 @@ export namespace lightphi::input
         AlreadyStarted, ///< A receiver is already bound.
         Unavailable,    ///< The selected device or surface cannot be reached.
         BackendFailure, ///< The operating-system backend failed while active.
-        Overflow        ///< A bounded backend queue filled while the receiver was busy.
+        Overflow,       ///< A bounded backend queue filled while the receiver was busy.
     };
 
     /** {brief} Human-readable explanation for one input source error. */

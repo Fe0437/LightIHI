@@ -45,12 +45,18 @@ off or being cancelled. A source has at most one active contact at a time.
 **Contact identity** — `ContactId`, the source-local value naming a contact. Zero
 means no contact. A new contact always gets a value not used before by that source.
 
-**Contact phase** — where a batch sits in the contact's life:
+**Contact phase** — where a batch sits in the contact's life, or that it belongs to none:
 
 - **Begin** — opens the contact. Carries at least one sample.
 - **Update** — extends it. Carries at least one sample.
 - **End** — closes it normally. May carry one last sample.
 - **Cancel** — abandons it. Carries no samples.
+- **Hover** — where the pen is above the surface, between contacts. Names no contact and
+  carries at least one sample, each hovering. Only a source with the hover capability sends it.
+  A hover still waiting for a busy receiver is replaced by the next one, so only where the pen
+  is now arrives.
+- **Leave** — the pen left the surface's reach, or the pointer left the window. Names no
+  contact and carries no samples.
 
 ## Batch and sample
 

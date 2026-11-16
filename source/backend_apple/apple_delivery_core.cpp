@@ -53,8 +53,12 @@ namespace lightphi::input::apple_detail
             _head = 0U;
             _size = 0U;
             const Delivery cancellation{
-                .Slot = 0U, .Contact = _contact, .BatchOrdinal = _batchOrdinal + 1U, .Phase = DeliveryPhase::Cancel};
-            _queue[0] = cancellation;
+                .Slot         = 0U,
+                .Contact      = _contact,
+                .BatchOrdinal = _batchOrdinal + 1U,
+                .Phase        = DeliveryPhase::Cancel,
+            };
+            _deliveries().front() = cancellation;
             _size     = 1U;
             _drain();
         }
@@ -92,6 +96,11 @@ namespace lightphi::input::apple_detail
             _capabilities = event.Capabilities | Bit(CapturedCapability::Timestamp);
             return;
         }
+        if (event.Kind == CapturedEventKind::Hover || event.Kind == CapturedEventKind::Leave)
+        {
+            _submitAboveTheSurface(event);
+            return;
+        }
         if (event.Kind == CapturedEventKind::Cancel)
         {
             if (_contactOpen)
@@ -115,6 +124,8 @@ namespace lightphi::input::apple_detail
         }
         if (event.Kind == CapturedEventKind::Begin)
         {
+            // A contact ends the hover: the receiver learns it from the contact itself.
+            _hovering     = false;
             _contactOpen  = true;
             _contact      = ++_nextContact;
             _batchOrdinal = 0U;
@@ -125,18 +136,7 @@ namespace lightphi::input::apple_detail
             return;
         }
 
-        if (event.Pressure != 0.0)
-        {
-            _capabilities |= Bit(CapturedCapability::Pressure);
-        }
-        if (event.TiltXRadians != 0.0 || event.TiltYRadians != 0.0)
-        {
-            _capabilities |= Bit(CapturedCapability::Tilt);
-        }
-        if (event.TwistRadians != 0.0)
-        {
-            _capabilities |= Bit(CapturedCapability::Twist);
-        }
+        _learnCapabilities(event);
 
         DeliveryPhase phase{DeliveryPhase::Update};
         if (event.Kind == CapturedEventKind::Begin)
@@ -147,19 +147,21 @@ namespace lightphi::input::apple_detail
         {
             phase = DeliveryPhase::End;
         }
-        if (!_enqueue({.Contact         = _contact,
-                       .BatchOrdinal    = ++_batchOrdinal,
-                       .Sample          = ++_nextSample,
-                       .Sequence        = ++_sequence,
-                       .TimeNanoseconds = event.TimeNanoseconds,
-                       .X               = event.X,
-                       .Y               = event.Y,
-                       .Pressure        = std::clamp(event.Pressure, 0.0, 1.0),
-                       .TiltXRadians    = std::clamp(event.TiltXRadians, -HalfPi, HalfPi),
-                       .TiltYRadians    = std::clamp(event.TiltYRadians, -HalfPi, HalfPi),
-                       .TwistRadians    = event.TwistRadians,
-                       .Phase           = phase,
-                       .Eraser          = event.Eraser}))
+        if (!_enqueue({
+                .Contact         = _contact,
+                .BatchOrdinal    = ++_batchOrdinal,
+                .Sample          = ++_nextSample,
+                .Sequence        = ++_sequence,
+                .TimeNanoseconds = event.TimeNanoseconds,
+                .X               = event.X,
+                .Y               = event.Y,
+                .Pressure        = std::clamp(event.Pressure, 0.0, 1.0),
+                .TiltXRadians    = std::clamp(event.TiltXRadians, -HalfPi, HalfPi),
+                .TiltYRadians    = std::clamp(event.TiltYRadians, -HalfPi, HalfPi),
+                .TwistRadians    = event.TwistRadians,
+                .Phase           = phase,
+                .Eraser          = event.Eraser,
+            }))
         {
             return;
         }
@@ -170,9 +172,73 @@ namespace lightphi::input::apple_detail
         _drain();
     }
 
+    void AppleDeliveryCore::_submitAboveTheSurface(const CapturedEvent &event) noexcept
+    {
+        // Nothing above the surface while a contact is open, or from a device that cannot hover.
+        if (_contactOpen || (_capabilities & Bit(CapturedCapability::Hover)) == 0U)
+        {
+            return;
+        }
+        if (event.Kind == CapturedEventKind::Leave)
+        {
+            // A hover or a leave is optional: one that finds the queue full is dropped rather than stopping
+            // the source. A lost leave does no harm, because the next contact clears what the hover showed.
+            if (!_hovering || _size == _capacity || !_enqueue({.Phase = DeliveryPhase::Leave}))
+            {
+                return;
+            }
+            _hovering = false;
+            _drain();
+            return;
+        }
+        _learnCapabilities(event);
+        const Delivery hover{
+            .Sample          = ++_nextSample,
+            .TimeNanoseconds = event.TimeNanoseconds,
+            .X               = event.X,
+            .Y               = event.Y,
+            .Pressure        = 0.0,
+            .TiltXRadians    = std::clamp(event.TiltXRadians, -HalfPi, HalfPi),
+            .TiltYRadians    = std::clamp(event.TiltYRadians, -HalfPi, HalfPi),
+            .TwistRadians    = event.TwistRadians,
+            .Phase           = DeliveryPhase::Hover,
+            .Eraser          = event.Eraser,
+        };
+        // Only where the pen is now matters: a hover still waiting for a busy receiver is replaced, not
+        // queued behind, so a slow receiver never fills the queue with old positions.
+        if (_size != 0U)
+        {
+            auto &last{_deliveries()[(_head + _size - 1U) % _capacity]};
+            if (last.Phase == DeliveryPhase::Hover)
+            {
+                const auto slot{last.Slot};
+                last      = hover;
+                last.Slot = slot;
+                _drain();
+                return;
+            }
+        }
+        if (_size == _capacity || !_enqueue(hover))
+        {
+            return;
+        }
+        _hovering = true;
+        _drain();
+    }
+
     std::uint16_t AppleDeliveryCore::Capabilities() const noexcept
     {
         return _capabilities;
+    }
+
+    std::uint32_t AppleDeliveryCore::QueueCapacity() const noexcept
+    {
+        return _capacity;
+    }
+
+    std::span<Delivery> AppleDeliveryCore::_deliveries() const noexcept
+    {
+        return {_queue.get(), _queue ? _capacity : 0U};
     }
 
     bool AppleDeliveryCore::_enqueue(const Delivery &delivery) noexcept
@@ -183,8 +249,9 @@ namespace lightphi::input::apple_detail
             return false;
         }
         const std::uint32_t tail{(_head + _size) % _capacity};
-        _queue[tail]      = delivery;
-        _queue[tail].Slot = tail;
+        auto               &queued{_deliveries()[tail]};
+        queued      = delivery;
+        queued.Slot = tail;
         ++_size;
         return true;
     }
@@ -193,7 +260,7 @@ namespace lightphi::input::apple_detail
     {
         while (_started && _size != 0U)
         {
-            switch (_target->Receive(_queue[_head]))
+            switch (_target->Receive(_deliveries()[_head]))
             {
                 case DeliveryDecision::Accepted:
                     _head = (_head + 1U) % _capacity;
@@ -207,6 +274,22 @@ namespace lightphi::input::apple_detail
                     _resetContact();
                     return;
             }
+        }
+    }
+
+    void AppleDeliveryCore::_learnCapabilities(const CapturedEvent &event) noexcept
+    {
+        if (event.Pressure != 0.0)
+        {
+            _capabilities |= Bit(CapturedCapability::Pressure);
+        }
+        if (event.TiltXRadians != 0.0 || event.TiltYRadians != 0.0)
+        {
+            _capabilities |= Bit(CapturedCapability::Tilt);
+        }
+        if (event.TwistRadians != 0.0)
+        {
+            _capabilities |= Bit(CapturedCapability::Twist);
         }
     }
 

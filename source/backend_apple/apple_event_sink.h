@@ -18,7 +18,9 @@ namespace lightphi::input::apple_detail
         Begin,          ///< Starts contact with one measured point.
         Update,         ///< Extends the active contact with one measured point.
         End,            ///< Ends the active contact with one measured point.
-        Cancel          ///< Cancels the active contact without a point.
+        Cancel,         ///< Cancels the active contact without a point.
+        Hover,          ///< One point above the surface, outside any contact.
+        Leave,          ///< The pen left the surface's reach, or the pointer left the window; no point.
     };
 
     /** {brief} Backend-neutral capability bits shared with the LightPHI input contract. */
@@ -33,7 +35,7 @@ namespace lightphi::input::apple_detail
         Tilt       = 1U << 5U, ///< Two-axis tilt is available.
         Twist      = 1U << 6U, ///< Axial rotation is available.
         Eraser     = 1U << 7U, ///< The eraser end is distinguishable.
-        Hover      = 1U << 8U  ///< Hover positions are available.
+        Hover      = 1U << 8U, ///< Hover positions are available.
     };
 
     /** {brief} One captured Apple event expressed without framework objects. */

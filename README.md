@@ -90,7 +90,7 @@ auto source{FakeInputSource::Create({.Capabilities = {...}, .MaximumQueuedBatche
 (void)(*source)->DispatchNext();       // delivers synchronously, now
 ```
 
-`examples/scripted_input.cpp` is a complete working version. Add LightPHI as a
+`examples/scripted_input/scripted_input.cpp` is a complete working version. Add LightPHI as a
 subdirectory with `LIGHTPHI_BUILD_FAKE_BACKEND=ON` to get the target.
 
 The macOS capability report is intentionally conservative:

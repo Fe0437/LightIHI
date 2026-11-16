@@ -390,6 +390,66 @@ namespace
         return target.Count() == 1U && target.Deliveries[0].BatchOrdinal == 1U &&
                target.Deliveries[0].Contact != firstContact && target.Deliveries[0].Sample != firstSample;
     }
+
+    /** {brief} A device that cannot hover sends nothing above the surface, and one that can sends it only between
+     * contacts. */
+    [[nodiscard]] bool HoversOnlyOutsideContacts() noexcept
+    {
+        RecordingTarget   target{};
+        AppleDeliveryCore core{8U, &target};
+        core.Start();
+        static_cast<void>(core.Submit(Point(CapturedEventKind::Hover, 10U, 1.0, 2.0)));
+        static_cast<void>(core.Submit(Point(CapturedEventKind::Leave, 11U, 0.0, 0.0)));
+        if (target.Count() != 0U)
+        {
+            return false;
+        }
+        static_cast<void>(
+            core.Submit({.Kind = CapturedEventKind::DeviceObserved, .Capabilities = Bits(CapturedCapability::Hover)}));
+        // Near the surface, then a contact, then near it again, then gone.
+        static_cast<void>(core.Submit(Point(CapturedEventKind::Hover, 20U, 1.0, 2.0)));
+        static_cast<void>(core.Submit(Point(CapturedEventKind::Begin, 30U, 1.0, 2.0)));
+        static_cast<void>(core.Submit(Point(CapturedEventKind::Hover, 35U, 9.0, 9.0)));
+        static_cast<void>(core.Submit(Point(CapturedEventKind::End, 40U, 3.0, 4.0)));
+        static_cast<void>(core.Submit(Point(CapturedEventKind::Hover, 50U, 5.0, 6.0)));
+        static_cast<void>(core.Submit(Point(CapturedEventKind::Leave, 60U, 0.0, 0.0)));
+        static_cast<void>(core.Submit(Point(CapturedEventKind::Leave, 61U, 0.0, 0.0)));
+        const std::vector<DeliveryPhase> expected{DeliveryPhase::Hover, DeliveryPhase::Begin, DeliveryPhase::End,
+                                                  DeliveryPhase::Hover, DeliveryPhase::Leave};
+        if (target.Count() != expected.size())
+        {
+            return false;
+        }
+        for (std::size_t index{}; index < expected.size(); ++index)
+        {
+            if (target.Deliveries.at(index).Phase != expected.at(index))
+            {
+                return false;
+            }
+        }
+        // Hover names no contact and carries a sample of its own; a leave carries none.
+        return target.Deliveries.at(0).Contact == 0U && target.Deliveries.at(0).Sample != 0U &&
+               target.Deliveries.at(3).X == 5.0 && target.Deliveries.at(4).Sample == 0U;
+    }
+
+    /** {brief} Only where the pen is now matters: a hover waiting for a busy receiver is replaced by the next one. */
+    [[nodiscard]] bool KeepsOnlyTheNewestHoverWhileBusy() noexcept
+    {
+        RecordingTarget   target{};
+        AppleDeliveryCore core{2U, &target};
+        core.Start();
+        static_cast<void>(
+            core.Submit({.Kind = CapturedEventKind::DeviceObserved, .Capabilities = Bits(CapturedCapability::Hover)}));
+        target.Decision = DeliveryDecision::Busy;
+        for (std::uint64_t time{1U}; time <= 10U; ++time)
+        {
+            static_cast<void>(core.Submit(Point(CapturedEventKind::Hover, time, static_cast<double>(time), 0.0)));
+        }
+        target.Clear();
+        target.Decision = DeliveryDecision::Accepted;
+        return target.Failures == 0U && !core.RetryPending() && target.Count() == 1U &&
+               target.Deliveries.at(0).X == 10.0;
+    }
 } // namespace
 
 int main()
@@ -398,7 +458,8 @@ int main()
                    RequiresAnOpenContact() && DeliversOneContactInOrder() && StartsANewContactAfterEnd() &&
                    CancelsTheOpenContactOnRestart() && DeliversAnExplicitCancel() && CancelsAnOpenContactOnStop() &&
                    RetainsTheDeliveryWhileBusy() && RetriesWithoutAnotherEvent() && AbandonsTheContactOnRejection() &&
-                   ReportsOverflowAndStops() && ClampsOutOfRangeValues() && ResetsContactStateOnRestart()
+                   ReportsOverflowAndStops() && ClampsOutOfRangeValues() && ResetsContactStateOnRestart() &&
+                   HoversOnlyOutsideContacts() && KeepsOnlyTheNewestHoverWhileBusy()
                ? 0
                : 1;
 }

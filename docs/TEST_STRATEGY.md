@@ -7,11 +7,11 @@ the whole suite finishes in about a second; there is no slower tier yet.
 
 | Test | Sees | Owns |
 |---|---|---|
-| `tests/api_contract.cpp` | `lightphi.input` only | The exported contract: types are trivially copyable, sizes are stable, `Validate` accepts and rejects the right samples |
-| `tests/batch_validation_contract.cpp` | `lightphi.input` only | The delivery rules: `ValidateBatch` names the exact rule each impossible batch breaks |
-| `tests/backend_contract.cpp` | `lightphi.backend` only | That the selected backend satisfies the portable API and reports a sane capability set |
-| `tests/apple_delivery_contract.cpp` | `LightPHIAppleInput` directly | The contact state machine: lifecycle, identities, busy retry, rejection, overflow, clamping |
-| `tests/fake_contract.cpp` | `lightphi.backend.fake` | The scripted source: descriptor bounds, batch validation, the fixed queue, explicit dispatch, cancelling on stop, and that every delivery obeys `ValidateBatch` |
+| `tests/api_contract/api_contract.cpp` | `lightphi.input` only | The exported contract: types are trivially copyable, sizes are stable, `Validate` accepts and rejects the right samples |
+| `tests/batch_validation_contract/batch_validation_contract.cpp` | `lightphi.input` only | The delivery rules: `ValidateBatch` names the exact rule each impossible batch breaks |
+| `tests/backend_contract/backend_contract.cpp` | `lightphi.backend` only | That the selected backend satisfies the portable API and reports a sane capability set |
+| `tests/apple_delivery_contract/apple_delivery_contract.cpp` | `LightPHIAppleInput` directly | The contact state machine: lifecycle, identities, busy retry, rejection, overflow, clamping |
+| `tests/fake_contract/fake_contract.cpp` | `lightphi.backend.fake` | The scripted source: descriptor bounds, batch validation, the fixed queue, explicit dispatch, cancelling on stop, and that every delivery obeys `ValidateBatch` |
 | `tests/macos_capture_fixtures.swift` | `LightPHIMacOSCapture` | How AppKit events become captured values: kinds, pressure, tilt and twist units, eraser, and an ordinary pointer reporting no pen values |
 
 The first two are **consumer tests**: they see exactly what an application sees and
@@ -48,7 +48,7 @@ A test that passes proves nothing until you have seen it fail for the right reas
 Two habits apply here.
 
 **Write the test against the behavior that already exists.** When
-`tests/fake_contract.cpp` was written to cover a refactor, it was first run against
+`tests/fake_contract/fake_contract.cpp` was written to cover a refactor, it was first run against
 the *pre-refactor* implementation recovered from git. Passing there is what shows it
 encodes the old behavior rather than the new code's behavior.
 

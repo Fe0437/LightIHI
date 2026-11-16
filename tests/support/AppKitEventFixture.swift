@@ -58,6 +58,7 @@ private let mouseTypes: [String: CGEventType] = [
     "leftMouseDown": .leftMouseDown,
     "leftMouseDragged": .leftMouseDragged,
     "leftMouseUp": .leftMouseUp,
+    "mouseMoved": .mouseMoved,
     "rightMouseDown": .rightMouseDown,
 ]
 

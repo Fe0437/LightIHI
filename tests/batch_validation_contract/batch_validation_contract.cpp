@@ -126,12 +126,59 @@ namespace
                Refuses(Batch(1U, 3U, ContactPhase::Update, stale), afterCorrection,
                        BatchValidationReason::UnknownCorrection);
     }
+
+    /**
+     * {brief} A pen comes near, hovers, draws one contact, hovers again and leaves: hover names no contact,
+     * never arrives inside one, and a source that cannot hover sends none.
+     */
+    [[nodiscard]] bool HoversOnlyOutsideContacts() noexcept
+    {
+        constexpr InputSourceCapabilities hovering{
+            .Available           = Capabilities.Available | InputCapability::Hover,
+            .MaximumBatchSamples = Capabilities.MaximumBatchSamples,
+        };
+        const auto accepts{[&hovering](const InputBatch &batch, const DeliveryState &state)
+                           { return ValidateBatch(batch, hovering, state); }};
+        const auto refuses{
+            [&hovering](const InputBatch &batch, const DeliveryState &state, const BatchValidationReason reason)
+            {
+                const auto result{ValidateBatch(batch, hovering, state)};
+                return !result && result.error().Reason == reason;
+            }};
+        auto above{Sample(1U, 0U, 10U)};
+        above.Pressure = 0.0;
+        above.Hovering = true;
+        const std::array<InputSample, 1> hover{above};
+        const std::array<InputSample, 1> touch{Sample(2U, 1U, 20U)};
+
+        const auto near{accepts(Batch(0U, 0U, ContactPhase::Hover, hover), {})};
+        if (!near || near->ContactOpen)
+        {
+            return false;
+        }
+        const auto open{accepts(Batch(1U, 1U, ContactPhase::Begin, touch), *near)};
+        if (!open ||
+            !refuses(Batch(0U, 0U, ContactPhase::Hover, hover), *open, BatchValidationReason::HoverDuringContact))
+        {
+            return false;
+        }
+        const auto closed{accepts(Batch(1U, 2U, ContactPhase::End, {}), *open)};
+        return closed && accepts(Batch(0U, 0U, ContactPhase::Hover, hover), *closed) &&
+               accepts(Batch(0U, 0U, ContactPhase::Leave, {}), *closed) &&
+               refuses(Batch(1U, 0U, ContactPhase::Hover, hover), {}, BatchValidationReason::ContactOnHover) &&
+               refuses(Batch(0U, 0U, ContactPhase::Leave, hover), {}, BatchValidationReason::SamplesOnLeave) &&
+               refuses(Batch(0U, 0U, ContactPhase::Hover, {}), {}, BatchValidationReason::MissingSamples) &&
+               refuses(Batch(0U, 0U, ContactPhase::Hover, touch), {}, BatchValidationReason::HoveringMismatch) &&
+               refuses(Batch(2U, 1U, ContactPhase::Begin, hover), {}, BatchValidationReason::HoveringMismatch) &&
+               Refuses(Batch(0U, 0U, ContactPhase::Hover, hover), {}, BatchValidationReason::HoverUnsupported) &&
+               Refuses(Batch(0U, 0U, ContactPhase::Leave, {}), {}, BatchValidationReason::HoverUnsupported);
+    }
 } // namespace
 
 int main()
 {
     return RefusesBrokenEnvelopes() && FollowsTheContactLifecycle() && RefusesMisorderedSamples() &&
-                   FollowsPredictionAndCorrection() &&
+                   FollowsPredictionAndCorrection() && HoversOnlyOutsideContacts() &&
                    !BatchValidationMessage(BatchValidationReason::ZeroContact).empty()
                ? 0
                : 1;

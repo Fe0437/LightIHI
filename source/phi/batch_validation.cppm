@@ -29,10 +29,10 @@ export namespace lightphi::input
     /** {brief} Why one delivery breaks the delivery rules. */
     enum class BatchValidationReason : std::uint8_t
     {
-        ZeroContact,           ///< The batch names no contact.
+        ZeroContact,           ///< A contact batch names no contact.
         UndefinedPhase,        ///< The contact phase value is not defined.
         TooManySamples,        ///< The batch exceeds the source's or the contract's sample bound.
-        MissingSamples,        ///< A Begin or Update carries no sample.
+        MissingSamples,        ///< A Begin, Update or Hover carries no sample.
         SamplesOnCancel,       ///< A Cancel carries samples.
         ContactAlreadyOpen,    ///< A Begin arrives while another contact is open.
         ContactNotOpen,        ///< An Update, End or Cancel names a contact that is not open.
@@ -43,7 +43,12 @@ export namespace lightphi::input
         TimeNotMonotonic,      ///< A reported timestamp goes backwards within the contact.
         UnknownCorrection,     ///< A corrected sample names no prediction of the preceding batch.
         RepeatedCorrection,    ///< Two corrected samples in one batch replace the same prediction.
-        PredictionNotAhead     ///< A prediction does not lie ahead of every committed and earlier predicted sample.
+        PredictionNotAhead,    ///< A prediction does not lie ahead of every committed and earlier predicted sample.
+        ContactOnHover,        ///< A Hover or Leave names a contact.
+        HoverDuringContact,    ///< A Hover or Leave arrives while a contact is open.
+        SamplesOnLeave,        ///< A Leave carries samples.
+        HoveringMismatch,      ///< A Hover sample is not hovering, or a contact sample is.
+        HoverUnsupported,      ///< A Hover or Leave comes from a source without the Hover capability.
     };
 
     /** {brief} Actionable detail for one rejected delivery. */
@@ -62,13 +67,13 @@ export namespace lightphi::input
         switch (reason)
         {
             case BatchValidationReason::ZeroContact:
-                return "the batch names no contact";
+                return "a contact batch names no contact";
             case BatchValidationReason::UndefinedPhase:
                 return "the contact phase is not defined";
             case BatchValidationReason::TooManySamples:
                 return "the batch exceeds the sample bound";
             case BatchValidationReason::MissingSamples:
-                return "a Begin or Update batch carries no sample";
+                return "a Begin, Update or Hover batch carries no sample";
             case BatchValidationReason::SamplesOnCancel:
                 return "a Cancel batch carries samples";
             case BatchValidationReason::ContactAlreadyOpen:
@@ -91,6 +96,16 @@ export namespace lightphi::input
                 return "two corrected samples replace the same prediction";
             case BatchValidationReason::PredictionNotAhead:
                 return "a prediction does not lie ahead of the committed samples";
+            case BatchValidationReason::ContactOnHover:
+                return "a Hover or Leave batch names a contact";
+            case BatchValidationReason::HoverDuringContact:
+                return "a Hover or Leave batch arrives while a contact is open";
+            case BatchValidationReason::SamplesOnLeave:
+                return "a Leave batch carries samples";
+            case BatchValidationReason::HoveringMismatch:
+                return "a Hover sample is not hovering, or a contact sample is";
+            case BatchValidationReason::HoverUnsupported:
+                return "a Hover or Leave batch comes from a source that cannot hover";
         }
         return "the batch is invalid";
     }
@@ -115,10 +130,6 @@ export namespace lightphi::input
     };
 } // namespace lightphi::input
 
-// Not exported: the steps ValidateBatch takes, which no caller names. The exported inline
-// ValidateBatch calls them, so they need module linkage; internal linkage would be ill-formed, and
-// the check does not see module linkage.
-// NOLINTBEGIN(misc-use-internal-linkage)
 namespace lightphi::input::detail
 {
     /** {brief} Running totals accumulated while checking the samples of one batch. */
@@ -137,28 +148,59 @@ namespace lightphi::input::detail
             BatchValidationError{.Reason = reason, .SampleIndex = static_cast<std::uint32_t>(index)}};
     }
 
+    /** {brief} Whether `phase` is above the surface, outside any contact. */
+    [[nodiscard]] constexpr bool IsAboveTheSurface(const ContactPhase phase) noexcept
+    {
+        return phase == ContactPhase::Hover || phase == ContactPhase::Leave;
+    }
+
     [[nodiscard]] inline std::expected<void, BatchValidationError>
     ValidateEnvelope(const InputBatch &batch, const InputSourceCapabilities &capabilities) noexcept
     {
-        if (batch.Contact.Value == 0U)
-        {
-            return Fail(BatchValidationReason::ZeroContact);
-        }
         if (batch.Phase > LastContactPhase)
         {
             return Fail(BatchValidationReason::UndefinedPhase);
+        }
+        if (IsAboveTheSurface(batch.Phase))
+        {
+            if (batch.Contact.Value != 0U)
+            {
+                return Fail(BatchValidationReason::ContactOnHover);
+            }
+            if (!Supports(capabilities, InputCapability::Hover))
+            {
+                return Fail(BatchValidationReason::HoverUnsupported);
+            }
+        }
+        else if (batch.Contact.Value == 0U)
+        {
+            return Fail(BatchValidationReason::ZeroContact);
         }
         if (batch.Samples.size() > capabilities.MaximumBatchSamples || batch.Samples.size() > MaximumBatchSamples)
         {
             return Fail(BatchValidationReason::TooManySamples);
         }
-        if ((batch.Phase == ContactPhase::Begin || batch.Phase == ContactPhase::Update) && batch.Samples.empty())
+        if ((batch.Phase == ContactPhase::Begin || batch.Phase == ContactPhase::Update ||
+             batch.Phase == ContactPhase::Hover) &&
+            batch.Samples.empty())
         {
             return Fail(BatchValidationReason::MissingSamples);
         }
         if (batch.Phase == ContactPhase::Cancel && !batch.Samples.empty())
         {
             return Fail(BatchValidationReason::SamplesOnCancel);
+        }
+        if (batch.Phase == ContactPhase::Leave && !batch.Samples.empty())
+        {
+            return Fail(BatchValidationReason::SamplesOnLeave);
+        }
+        const bool hovers{batch.Phase == ContactPhase::Hover};
+        for (std::size_t index{}; index < batch.Samples.size(); ++index)
+        {
+            if (batch.Samples[index].Hovering != hovers)
+            {
+                return Fail(BatchValidationReason::HoveringMismatch, index);
+            }
         }
         return {};
     }
@@ -239,9 +281,11 @@ namespace lightphi::input::detail
             const InputSample &sample{batch.Samples[index]};
             if (const auto validity{Validate(sample, capabilities)}; !validity)
             {
-                return std::unexpected{BatchValidationError{.Reason      = BatchValidationReason::InvalidSample,
-                                                            .SampleIndex = static_cast<std::uint32_t>(index),
-                                                            .Sample      = validity.error()}};
+                return std::unexpected{BatchValidationError{
+                    .Reason      = BatchValidationReason::InvalidSample,
+                    .SampleIndex = static_cast<std::uint32_t>(index),
+                    .Sample      = validity.error(),
+                }};
             }
             if (sample.Id.Value <= scan.SampleId)
             {
@@ -281,7 +325,6 @@ namespace lightphi::input::detail
         return {};
     }
 } // namespace lightphi::input::detail
-// NOLINTEND(misc-use-internal-linkage)
 
 export namespace lightphi::input
 {
@@ -308,6 +351,27 @@ export namespace lightphi::input
             return std::unexpected{envelope.error()};
         }
 
+        if (detail::IsAboveTheSurface(batch.Phase))
+        {
+            if (state.ContactOpen)
+            {
+                return std::unexpected{BatchValidationError{.Reason = BatchValidationReason::HoverDuringContact}};
+            }
+            // Hover samples belong to no contact: each is checked alone, and the state is left as it was.
+            for (std::size_t index{}; index < batch.Samples.size(); ++index)
+            {
+                if (const auto validity{Validate(batch.Samples[index], capabilities)}; !validity)
+                {
+                    return std::unexpected{BatchValidationError{
+                        .Reason      = BatchValidationReason::InvalidSample,
+                        .SampleIndex = static_cast<std::uint32_t>(index),
+                        .Sample      = validity.error(),
+                    }};
+                }
+            }
+            return state;
+        }
+
         DeliveryState next{state};
         if (batch.Phase == ContactPhase::Begin)
         {
@@ -328,11 +392,14 @@ export namespace lightphi::input
 
         std::array<SampleId, MaximumBatchSamples>      predictionIds{};
         std::array<std::uint64_t, MaximumBatchSamples> predictionSequences{};
-        detail::BatchScan                              scan{.SampleId          = next.LastSampleId,
-                                                            .CommittedSequence = next.LastCommittedSequence,
-                                                            .Timestamp         = next.LastTimestamp};
+        detail::BatchScan                              scan{
+            .SampleId          = next.LastSampleId,
+            .CommittedSequence = next.LastCommittedSequence,
+            .Timestamp         = next.LastTimestamp,
+        };
         if (const auto samples{
-                detail::ValidateSamples(batch, capabilities, next, scan, predictionIds, predictionSequences)};
+                detail::ValidateSamples(batch, capabilities, next, scan, predictionIds, predictionSequences),
+            };
             !samples)
         {
             return std::unexpected{samples.error()};

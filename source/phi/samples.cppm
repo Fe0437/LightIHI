@@ -27,7 +27,7 @@ export namespace lightphi::input
         Measured,  ///< Direct device observation.
         Coalesced, ///< Earlier observation batched by the platform.
         Predicted, ///< Provisional estimate ahead of measured input.
-        Corrected  ///< Observation replacing one prediction from the preceding batch.
+        Corrected, ///< Observation replacing one prediction from the preceding batch.
     };
 
     /** {brief} Highest defined sample origin, used to reject invented values. */

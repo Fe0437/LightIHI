@@ -35,7 +35,7 @@ operating-system input framework
 The fake backend exists so a consumer can test its receiver without a device. The
 macOS source needs a main thread with an active `NSApplication`, so it cannot run
 in continuous integration at all; the fake is how input-handling code gets tested
-there. `examples/scripted_input.cpp` is the pattern to copy. It is not eligible for
+there. `examples/scripted_input/scripted_input.cpp` is the pattern to copy. It is not eligible for
 automatic production selection, and a consumer that adds LightPHI as a
 subdirectory must ask for it with `LIGHTPHI_BUILD_FAKE_BACKEND=ON`.
 
@@ -201,12 +201,12 @@ and links the backend CMake selected. Neither names a concrete backend. Examples
 are consumers too and use the same selected contract.
 
 Component tests verify one implementation piece directly, so they must name it.
-`tests/fake_contract.cpp` imports `lightphi.backend.fake`,
-`tests/apple_delivery_contract.cpp` links the private `LightPHIAppleInput` target
+`tests/fake_contract/fake_contract.cpp` imports `lightphi.backend.fake`,
+`tests/apple_delivery_contract/apple_delivery_contract.cpp` links the private `LightPHIAppleInput` target
 and includes its header, and `tests/macos_capture_fixtures.swift` imports the
 private `LightPHIMacOSCapture` Swift module to replay AppKit events through it.
 
-`examples/scripted_input.cpp` names the fake source for the same reason: its whole
+`examples/scripted_input/scripted_input.cpp` names the fake source for the same reason: its whole
 subject is how a consumer scripts deterministic input, which it cannot show without
 importing it.
 

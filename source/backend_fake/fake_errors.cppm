@@ -22,7 +22,7 @@ export namespace lightphi::input::fake
         QueueFull,         ///< All configured batch slots are occupied.
         BatchTooLarge,     ///< A delivery exceeds the source's advertised sample bound.
         InvalidBatch,      ///< Contact, ordinal, sequence, or correction rules are broken.
-        UndeclaredValue    ///< A sample reports a capability absent from the descriptor.
+        UndeclaredValue,   ///< A sample reports a capability absent from the descriptor.
     };
 
     /** {brief} Human-readable explanation for one fake source error. */
@@ -53,7 +53,7 @@ export namespace lightphi::input::fake
         QueueEmpty,       ///< No scripted delivery is waiting.
         ReceiverBusy,     ///< The batch remains queued for an exact retry.
         ReceiverRejected, ///< The queued script and active contact were abandoned.
-        BackendFailure    ///< The injected failure stopped the source.
+        BackendFailure,   ///< The injected failure stopped the source.
     };
 
     /** {brief} Human-readable explanation for one fake dispatch error. */

@@ -26,9 +26,10 @@ private enum AppKitTabletCapability {
 /// stays busy. A millisecond is well under one display frame, so the wait cannot be seen.
 private let busyRetryDelay = DispatchTimeInterval.milliseconds(1)
 
-/// The LightPHI capabilities an AppKit tablet reports in its proximity capability mask.
+/// The LightPHI capabilities an AppKit tablet reports in its proximity capability mask. Every tablet
+/// reports where the pen is while it is near the surface, so every one hovers.
 public func mapAppKitCapabilities(_ mask: Int, eraser: Bool) -> UInt16 {
-    var capabilities = CapturedCapability.Timestamp.rawValue
+    var capabilities = CapturedCapability.Timestamp.rawValue | CapturedCapability.Hover.rawValue
     if mask & AppKitTabletCapability.pressure != 0 {
         capabilities |= CapturedCapability.Pressure.rawValue
     }
@@ -64,6 +65,8 @@ public func capturedEvent(from event: NSEvent, at location: CGPoint, eraser: Boo
         captured.Kind = .Update
     case .leftMouseUp:
         captured.Kind = .End
+    case .mouseMoved:
+        captured.Kind = .Hover
     default:
         return nil
     }
@@ -73,7 +76,8 @@ public func capturedEvent(from event: NSEvent, at location: CGPoint, eraser: Boo
     guard event.subtype == .tabletPoint else {
         return captured
     }
-    captured.Pressure = Double(event.pressure)
+    // A hovering pen presses on nothing.
+    captured.Pressure = captured.Kind == .Hover ? 0.0 : Double(event.pressure)
     captured.TiltXRadians = event.tilt.x * (.pi / 2.0)
     // AppKit's tilt y grows towards the top of the screen; the location's y grows downwards.
     captured.TiltYRadians = -event.tilt.y * (.pi / 2.0)
@@ -82,11 +86,26 @@ public func capturedEvent(from event: NSEvent, at location: CGPoint, eraser: Boo
     return captured
 }
 
+/// The event that says the pen is no longer above the surface.
+private func leaveEvent() -> CapturedEvent {
+    var leave = CapturedEvent()
+    leave.Kind = .Leave
+    return leave
+}
+
+/// A window held without keeping it alive.
+private struct WeakWindow {
+    weak var window: NSWindow?
+}
+
 private final class MacOSInputMonitor {
     private let sink: UnsafeMutablePointer<lightphi.input.apple_detail.AppleEventSink>
     private let acceptPointerFallback: Bool
     private var eventMonitor: Any?
     private var resignObserver: NSObjectProtocol?
+    private var keyWindowObserver: NSObjectProtocol?
+    /// The windows this monitor made send mouse-moved events, held weakly; `stop()` turns that off again.
+    private var movedEventWindows: [WeakWindow] = []
     private var eraser = false
     private var observedTablet = false
     private var observedPointer = false
@@ -111,6 +130,14 @@ private final class MacOSInputMonitor {
         return view.isFlipped ? inView : CGPoint(x: inView.x, y: view.bounds.height - inView.y)
     }
 
+    /// Whether the event lies over the content view of its window.
+    private func isOverContent(_ event: NSEvent) -> Bool {
+        guard let view = event.window?.contentView else {
+            return false
+        }
+        return view.bounds.contains(view.convert(event.locationInWindow, from: nil))
+    }
+
     func start() -> Bool {
         guard Thread.isMainThread, NSApp != nil, eventMonitor == nil else {
             return false
@@ -120,8 +147,23 @@ private final class MacOSInputMonitor {
             .leftMouseDragged,
             .leftMouseUp,
             .mouseCancelled,
+            .mouseMoved,
             .tabletProximity,
         ]
+        // AppKit sends no mouse-moved events to a window that does not ask for them, and hover is made of
+        // them. Each window that becomes key while capturing asks.
+        for window in NSApp.windows {
+            acceptMovedEvents(window)
+        }
+        keyWindowObserver = NotificationCenter.default.addObserver(
+            forName: NSWindow.didBecomeKeyNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            if let window = notification.object as? NSWindow {
+                self?.acceptMovedEvents(window)
+            }
+        }
         eventMonitor = NSEvent.addLocalMonitorForEvents(matching: mask) { [weak self] event in
             self?.capture(event)
             return event
@@ -151,13 +193,39 @@ private final class MacOSInputMonitor {
             NotificationCenter.default.removeObserver(resignObserver)
             self.resignObserver = nil
         }
+        if let keyWindowObserver {
+            NotificationCenter.default.removeObserver(keyWindowObserver)
+            self.keyWindowObserver = nil
+        }
+        for entry in movedEventWindows {
+            entry.window?.acceptsMouseMovedEvents = false
+        }
+        movedEventWindows.removeAll()
+    }
+
+    /// Make `window` send mouse-moved events, remembering it only when it did not already.
+    private func acceptMovedEvents(_ window: NSWindow) {
+        guard !window.acceptsMouseMovedEvents else {
+            return
+        }
+        window.acceptsMouseMovedEvents = true
+        movedEventWindows.append(WeakWindow(window: window))
     }
 
     private func capture(_ event: NSEvent) {
         if event.type == .tabletProximity {
+            guard event.isEnteringProximity else {
+                retryIfPending(sink.pointee.Submit(leaveEvent()))
+                return
+            }
             eraser = event.pointingDeviceType == .eraser
             observedTablet = true
             sink.pointee.ObserveDevice(mapAppKitCapabilities(event.capabilityMask, eraser: eraser))
+            return
+        }
+        // A pointer that moves off the drawing surface is no longer above it.
+        if event.type == .mouseMoved, !isOverContent(event) {
+            retryIfPending(sink.pointee.Submit(leaveEvent()))
             return
         }
         if event.type == .mouseCancelled {
@@ -173,7 +241,8 @@ private final class MacOSInputMonitor {
             }
             if !observedTablet, !observedPointer {
                 observedPointer = true
-                sink.pointee.ObserveDevice(CapturedCapability.Timestamp.rawValue)
+                // A pointer moving with no button pressed is where the next stroke would start.
+                sink.pointee.ObserveDevice(CapturedCapability.Timestamp.rawValue | CapturedCapability.Hover.rawValue)
             }
         }
         guard let captured = capturedEvent(from: event, at: topLeftLocation(event), eraser: eraser) else {

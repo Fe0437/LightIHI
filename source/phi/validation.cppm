@@ -38,7 +38,7 @@ export namespace lightphi::input
         TiltYRadians,    ///< InputSample::TiltYRadians.
         TwistRadians,    ///< InputSample::TwistRadians.
         Eraser,          ///< InputSample::Eraser.
-        Hovering         ///< InputSample::Hovering.
+        Hovering,        ///< InputSample::Hovering.
     };
 
     /** {brief} Why one sample does not satisfy the portable source contract. */
@@ -50,7 +50,7 @@ export namespace lightphi::input
         UnsupportedOrigin,            ///< The sample origin value is not defined.
         NonFiniteValue,               ///< A numeric sample field is not finite.
         PressureOutOfRange,           ///< Pressure is outside the normalized [0, 1] range.
-        MissingCapability             ///< A populated field requires a capability the source does not report.
+        MissingCapability,            ///< A populated field requires a capability the source does not report.
     };
 
     /** {brief} Actionable detail for one rejected input sample. */
@@ -170,13 +170,16 @@ export namespace lightphi::input
                     }};
                 }
                 return {};
-            }};
-        for (const auto [value, field] :
-             {std::pair{sample.X, InputSampleField::X}, std::pair{sample.Y, InputSampleField::Y},
-              std::pair{sample.Pressure, InputSampleField::Pressure},
-              std::pair{sample.TiltXRadians, InputSampleField::TiltXRadians},
-              std::pair{sample.TiltYRadians, InputSampleField::TiltYRadians},
-              std::pair{sample.TwistRadians, InputSampleField::TwistRadians}})
+            },
+        };
+        for (const auto [value, field] : {
+                 std::pair{sample.X, InputSampleField::X},
+                 std::pair{sample.Y, InputSampleField::Y},
+                 std::pair{sample.Pressure, InputSampleField::Pressure},
+                 std::pair{sample.TiltXRadians, InputSampleField::TiltXRadians},
+                 std::pair{sample.TiltYRadians, InputSampleField::TiltYRadians},
+                 std::pair{sample.TwistRadians, InputSampleField::TwistRadians},
+             })
         {
             if (const auto finite{requireFinite(value, field)}; !finite)
             {
@@ -205,7 +208,8 @@ export namespace lightphi::input
                     }};
                 }
                 return {};
-            }};
+            },
+        };
         const std::initializer_list<std::tuple<bool, InputSampleField, InputCapability>> requirements{
             std::tuple{sample.Pressure != 0.0, InputSampleField::Pressure, InputCapability::Pressure},
             std::tuple{sample.TimeNanoseconds != 0U, InputSampleField::TimeNanoseconds, InputCapability::Timestamp},

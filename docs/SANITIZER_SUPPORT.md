@@ -17,7 +17,7 @@ LightPHI allocates all of its storage once, at source creation, and then copies
 into fixed queues and arenas while input flows. The interesting failures are
 therefore out-of-bounds indexing of a ring buffer and reading a delivery slot that
 has been recycled. ASan is the tool for both, and
-`tests/apple_delivery_contract.cpp` and `tests/fake_contract.cpp` are the tests
+`tests/apple_delivery_contract/apple_delivery_contract.cpp` and `tests/fake_contract/fake_contract.cpp` are the tests
 worth running under it, since they are the ones that drive the queues to their
 bounds.
 

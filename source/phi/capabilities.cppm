@@ -33,7 +33,7 @@ export namespace lightphi::input
         Tilt       = 1U << 5U, ///< Reports two-axis pen tilt.
         Twist      = 1U << 6U, ///< Reports rotation around the pen axis.
         Eraser     = 1U << 7U, ///< Distinguishes an eraser end from a drawing tip.
-        Hover      = 1U << 8U  ///< Reports positions while the pen is above the surface.
+        Hover      = 1U << 8U, ///< Reports positions while the pen is above the surface.
     };
 
     /** {brief} Combine input capabilities into one compile-time mask. */
@@ -51,8 +51,9 @@ export namespace lightphi::input
     /** {brief} Mask containing every capability defined by this contract. */
     inline constexpr InputCapability AllInputCapabilities{
         InputCapability::Pressure | InputCapability::Coalescing | InputCapability::Prediction |
-        InputCapability::Correction | InputCapability::Timestamp | InputCapability::Tilt | InputCapability::Twist |
-        InputCapability::Eraser | InputCapability::Hover};
+            InputCapability::Correction | InputCapability::Timestamp | InputCapability::Tilt | InputCapability::Twist |
+            InputCapability::Eraser | InputCapability::Hover,
+    };
 
     /**
      * {brief} Features observed from the selected device and operating-system backend.

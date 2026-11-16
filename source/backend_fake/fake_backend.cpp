@@ -56,6 +56,12 @@ namespace lightphi::input::fake
         ContactId     DeliveredContact{};
         std::uint64_t DeliveredBatchOrdinal{};
 
+        /// The queue's batch slots, as many as it was made with.
+        [[nodiscard]] std::span<BatchSlot> BatchSlots() const noexcept
+        {
+            return {Slots.get(), Slots ? QueueCapacity : 0U};
+        }
+
         void ResetDelivery() noexcept
         {
             QueueHead        = 0U;
@@ -98,7 +104,7 @@ namespace lightphi::input::fake
         const std::unique_ptr<FakeInputSourceImplementation> owned{implementation};
     }
 
-    FakeInputSource::FakeInputSource(Implementation implementation) noexcept
+    FakeInputSource::FakeInputSource(Implementation &&implementation) noexcept
         : _implementation{std::move(implementation)}
     {
     }
@@ -124,8 +130,9 @@ namespace lightphi::input::fake
             return std::unexpected{FakeSourceError::OutOfMemory};
         }
         auto             &state{*implementation};
-        const std::size_t sampleCapacity{static_cast<std::size_t>(descriptor.MaximumQueuedBatches) *
-                                         descriptor.Capabilities.MaximumBatchSamples};
+        const std::size_t sampleCapacity{
+            static_cast<std::size_t>(descriptor.MaximumQueuedBatches) * descriptor.Capabilities.MaximumBatchSamples,
+        };
         state.Slots         = decltype(state.Slots){new (std::nothrow) BatchSlot[descriptor.MaximumQueuedBatches]{}};
         state.SampleStorage = decltype(state.SampleStorage){new (std::nothrow) InputSample[sampleCapacity]{}};
         if (!state.Slots || !state.SampleStorage)
@@ -137,7 +144,8 @@ namespace lightphi::input::fake
         state.QueueCapacity  = descriptor.MaximumQueuedBatches;
         for (std::uint32_t index{}; index < state.QueueCapacity; ++index)
         {
-            state.Slots[index].SampleOffset = static_cast<std::size_t>(index) * state.Capabilities.MaximumBatchSamples;
+            state.BatchSlots()[index].SampleOffset =
+                static_cast<std::size_t>(index) * state.Capabilities.MaximumBatchSamples;
         }
         auto source{std::unique_ptr<FakeInputSource>{new (std::nothrow) FakeInputSource{std::move(implementation)}}};
         if (!source)
@@ -169,9 +177,11 @@ namespace lightphi::input::fake
         if (state.Receiver != nullptr && state.DeliveredContact.Value != 0U)
         {
             // Stopping cannot wait, so the cancellation is offered once whatever the receiver answers.
-            static_cast<void>(state.Receiver->Receive({.Contact      = state.DeliveredContact,
-                                                       .BatchOrdinal = state.DeliveredBatchOrdinal + 1U,
-                                                       .Phase        = ContactPhase::Cancel}));
+            static_cast<void>(state.Receiver->Receive({
+                .Contact      = state.DeliveredContact,
+                .BatchOrdinal = state.DeliveredBatchOrdinal + 1U,
+                .Phase        = ContactPhase::Cancel,
+            }));
         }
         state.ResetDelivery();
     }
@@ -189,7 +199,7 @@ namespace lightphi::input::fake
             return std::unexpected{ScriptError(nextState.error())};
         }
         const std::uint32_t tail{(state.QueueHead + state.QueueSize) % state.QueueCapacity};
-        BatchSlot          &slot{state.Slots[tail]};
+        BatchSlot          &slot{state.BatchSlots()[tail]};
         const std::span     sampleStorage{state.SampleStorage.get(), state.SampleCapacity};
         std::ranges::copy(batch.Samples, sampleStorage.subspan(slot.SampleOffset, batch.Samples.size()).begin());
         slot.Contact      = batch.Contact;
@@ -219,12 +229,14 @@ namespace lightphi::input::fake
         {
             return std::unexpected{DispatchError::QueueEmpty};
         }
-        const BatchSlot &slot{state.Slots[state.QueueHead]};
+        const BatchSlot &slot{state.BatchSlots()[state.QueueHead]};
         const std::span  sampleStorage{state.SampleStorage.get(), state.SampleCapacity};
-        const InputBatch batch{.Contact      = slot.Contact,
-                               .BatchOrdinal = slot.BatchOrdinal,
-                               .Phase        = slot.Phase,
-                               .Samples      = sampleStorage.subspan(slot.SampleOffset, slot.SampleCount)};
+        const InputBatch batch{
+            .Contact      = slot.Contact,
+            .BatchOrdinal = slot.BatchOrdinal,
+            .Phase        = slot.Phase,
+            .Samples      = sampleStorage.subspan(slot.SampleOffset, slot.SampleCount),
+        };
         switch (state.Receiver->Receive(batch))
         {
             case DeliveryResult::Accepted:

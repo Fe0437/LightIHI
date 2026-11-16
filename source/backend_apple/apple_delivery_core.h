@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <gsl/pointers>
 #include <memory>
+#include <span>
 
 namespace lightphi::input::apple_detail
 {
@@ -20,7 +21,9 @@ namespace lightphi::input::apple_detail
         Begin,  ///< Opens a contact.
         Update, ///< Extends a contact.
         End,    ///< Closes a contact.
-        Cancel  ///< Abandons a contact.
+        Cancel, ///< Abandons a contact.
+        Hover,  ///< One point above the surface, outside any contact.
+        Leave,  ///< The pen is no longer above the surface.
     };
 
     /** {brief} One queued delivery in framework-free values. */
@@ -47,13 +50,13 @@ namespace lightphi::input::apple_detail
     {
         Accepted, ///< The receiver consumed the delivery.
         Busy,     ///< The same queue slot remains for retry.
-        Rejected  ///< The active contact and queued events are abandoned.
+        Rejected, ///< The active contact and queued events are abandoned.
     };
 
     /** {brief} Why Apple delivery stopped unexpectedly. */
     enum class DeliveryFailure : std::uint8_t
     {
-        Overflow ///< The fixed queue could not retain another captured event.
+        Overflow, ///< The fixed queue could not retain another captured event.
     };
 
     /** {brief} Receives bounded deliveries from the private delivery core. */
@@ -99,12 +102,19 @@ namespace lightphi::input::apple_detail
         [[nodiscard]] bool HasPending() const noexcept;
         /** {brief} Capabilities observed from the current AppKit device. */
         [[nodiscard]] std::uint16_t Capabilities() const noexcept;
+        /// How many deliveries the queue holds; a delivery's slot is always below it.
+        [[nodiscard]] std::uint32_t QueueCapacity() const noexcept;
 
       private:
         void               _submit(const CapturedEvent &event) noexcept;
+        void               _submitAboveTheSurface(const CapturedEvent &event) noexcept;
         [[nodiscard]] bool _enqueue(const Delivery &delivery) noexcept;
+        /// The queue, as many deliveries as it was made with.
+        [[nodiscard]] std::span<Delivery> _deliveries() const noexcept;
         void               _drain() noexcept;
         void               _resetContact() noexcept;
+        /// Add what `event` shows the device measures, such as tilt, to the capabilities.
+        void               _learnCapabilities(const CapturedEvent &event) noexcept;
         void               _fail(DeliveryFailure failure) noexcept;
 
         // std::unique_ptr<T[]> is the owning form of a nothrow dynamic array. LightPHI is compiled
@@ -124,5 +134,6 @@ namespace lightphi::input::apple_detail
         std::uint64_t                    _sequence{};
         bool                             _started{};
         bool                             _contactOpen{};
+        bool                             _hovering{}; ///< Whether a Hover was sent since the last Leave or contact.
     };
 } // namespace lightphi::input::apple_detail

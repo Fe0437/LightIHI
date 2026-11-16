@@ -51,6 +51,10 @@ namespace lightphi::input
                     return ContactPhase::End;
                 case DeliveryPhase::Cancel:
                     return ContactPhase::Cancel;
+                case DeliveryPhase::Hover:
+                    return ContactPhase::Hover;
+                case DeliveryPhase::Leave:
+                    return ContactPhase::Leave;
             }
             return ContactPhase::Cancel;
         }
@@ -95,28 +99,32 @@ namespace lightphi::input
             std::span<const InputSample> samples{};
             if (delivery.Sample != 0U)
             {
-                InputSample &sample{Samples[delivery.Slot]};
+                InputSample &sample{std::span{Samples.get(), Core.QueueCapacity()}[delivery.Slot]};
                 if (sample.Id.Value != delivery.Sample)
                 {
-                    sample = {.Id              = {.Value = delivery.Sample},
-                              .Sequence        = delivery.Sequence,
-                              .TimeNanoseconds = delivery.TimeNanoseconds,
-                              .X               = delivery.X,
-                              .Y               = delivery.Y,
-                              .Pressure        = delivery.Pressure,
-                              .TiltXRadians    = delivery.TiltXRadians,
-                              .TiltYRadians    = delivery.TiltYRadians,
-                              .TwistRadians    = delivery.TwistRadians,
-                              .Origin          = SampleOrigin::Measured,
-                              .Eraser          = delivery.Eraser,
-                              .Hovering        = false};
+                    sample = {
+                        .Id              = {.Value = delivery.Sample},
+                        .Sequence        = delivery.Sequence,
+                        .TimeNanoseconds = delivery.TimeNanoseconds,
+                        .X               = delivery.X,
+                        .Y               = delivery.Y,
+                        .Pressure        = delivery.Pressure,
+                        .TiltXRadians    = delivery.TiltXRadians,
+                        .TiltYRadians    = delivery.TiltYRadians,
+                        .TwistRadians    = delivery.TwistRadians,
+                        .Origin          = SampleOrigin::Measured,
+                        .Eraser          = delivery.Eraser,
+                        .Hovering        = delivery.Phase == DeliveryPhase::Hover,
+                    };
                 }
                 samples = {&sample, 1U};
             }
-            const InputBatch batch{.Contact      = {.Value = delivery.Contact},
-                                   .BatchOrdinal = delivery.BatchOrdinal,
-                                   .Phase        = ToContactPhase(delivery.Phase),
-                                   .Samples      = samples};
+            const InputBatch batch{
+                .Contact      = {.Value = delivery.Contact},
+                .BatchOrdinal = delivery.BatchOrdinal,
+                .Phase        = ToContactPhase(delivery.Phase),
+                .Samples      = samples,
+            };
             switch (Receiver->Receive(batch))
             {
                 case DeliveryResult::Accepted:
@@ -180,7 +188,7 @@ namespace lightphi::input
         const std::unique_ptr<InputSourceImplementation> owned{implementation};
     }
 
-    InputSource::InputSource(Implementation implementation) noexcept : _implementation{std::move(implementation)} {}
+    InputSource::InputSource(Implementation &&implementation) noexcept : _implementation{std::move(implementation)} {}
 
     InputSource::~InputSource()
     {
@@ -210,8 +218,10 @@ namespace lightphi::input
 
     InputSourceCapabilities InputSource::Capabilities() const noexcept
     {
-        return {.Available           = static_cast<InputCapability>(_implementation->Core.Capabilities()),
-                .MaximumBatchSamples = 1U};
+        return {
+            .Available           = static_cast<InputCapability>(_implementation->Core.Capabilities()),
+            .MaximumBatchSamples = 1U,
+        };
     }
 
     std::expected<void, InputSourceError> InputSource::Start(IInputReceiver &receiver)
