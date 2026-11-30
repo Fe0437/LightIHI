@@ -5,11 +5,9 @@
  * What makes an observation acceptable is checked beside the capabilities it is checked against.
  * Contact delivery and backend lifecycle stay outside this partition.
  */
-module;
-
-#include <cstdint>
-
 export module lightphi.input:samples;
+
+import std;
 
 export namespace lightphi::input
 {

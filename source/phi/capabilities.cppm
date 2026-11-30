@@ -6,9 +6,6 @@
  */
 module;
 
-#include <cstdint>
-#include <string_view>
-
 // Tells clang that any combination of the enumerators is a valid value, so its analyzer does not
 // report a mask as out of range. Other compilers have no such attribute and need none.
 #ifdef __clang__
@@ -18,6 +15,8 @@ module;
 #endif
 
 export module lightphi.input:capabilities;
+
+import std;
 
 export namespace lightphi::input
 {

@@ -5,10 +5,8 @@
  * It sees lightphi.input only. Whether a particular backend obeys the rules is checked where that
  * backend is tested.
  */
-#include <array>
-#include <cstdint>
-#include <expected>
-#include <span>
+
+import std;
 
 import lightphi.input;
 

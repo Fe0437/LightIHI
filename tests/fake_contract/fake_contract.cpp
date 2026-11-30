@@ -5,11 +5,8 @@
  * Operating-system capture stays in the backend contract test. This file exercises only
  * descriptor validation, batch validation, the fixed queue, and explicit dispatch.
  */
-#include <algorithm>
-#include <array>
-#include <cstdint>
-#include <span>
-#include <vector>
+
+import std;
 
 import lightphi.backend.fake;
 

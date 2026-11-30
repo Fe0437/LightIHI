@@ -6,17 +6,9 @@
  * a sample carries, this says whether a source was entitled to carry it. A field populated by a
  * device that does not report it is the failure worth naming, and naming it is what these are for.
  */
-module;
-
-#include <cmath>
-#include <cstdint>
-#include <expected>
-#include <initializer_list>
-#include <string_view>
-#include <tuple>
-#include <utility>
-
 export module lightphi.input:validation;
+
+import std;
 
 import :capabilities;
 import :samples;

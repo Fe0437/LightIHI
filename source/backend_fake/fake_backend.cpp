@@ -6,18 +6,11 @@
  */
 module;
 
-#include <algorithm>
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <expected>
 #include <gsl/pointers>
-#include <memory>
-#include <new>
-#include <optional>
-#include <span>
 
 module lightphi.backend.fake;
+
+import std;
 
 namespace lightphi::input::fake
 {

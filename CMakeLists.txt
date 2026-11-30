@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.28)
+cmake_minimum_required(VERSION 4.5)
 
 # CMake 4 no longer picks a macOS SDK, and clang-scan-deps from a non-Apple LLVM cannot find the
 # system headers without one. A parent project that already chose an SDK keeps its choice.

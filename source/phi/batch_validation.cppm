@@ -7,17 +7,9 @@
  * the check carries what earlier deliveries established. One sample's own fields are checked by
  * Validate; how a backend queues and hands batches over stays with the backend.
  */
-module;
-
-#include <algorithm>
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <expected>
-#include <span>
-#include <string_view>
-
 export module lightphi.input:batch_validation;
+
+import std;
 
 import :capabilities;
 import :samples;

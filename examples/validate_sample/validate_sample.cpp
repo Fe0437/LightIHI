@@ -4,7 +4,8 @@
  *
  * Source creation and event delivery are outside this example.
  */
-#include <iostream>
+
+import std;
 
 import lightphi.input;
 

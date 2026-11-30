@@ -4,7 +4,8 @@
  *
  * Backend selection and operating-system event handling stay outside this example.
  */
-#include <iostream>
+
+import std;
 
 import lightphi.backend;
 

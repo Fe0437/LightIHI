@@ -4,14 +4,9 @@
  *
  * Operating-system capture and asynchronous scheduling are deliberately absent.
  */
-module;
-
-#include <cstdint>
-#include <expected>
-#include <memory>
-#include <string_view>
-
 export module lightphi.backend.fake;
+
+import std;
 
 export import lightphi.input;
 

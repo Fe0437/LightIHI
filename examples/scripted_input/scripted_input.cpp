@@ -5,10 +5,8 @@
  * This is the pattern to copy into a consumer's own test suite. No device, no window server, and
  * no operating-system event loop is involved, so it runs anywhere including continuous integration.
  */
-#include <array>
-#include <cstdint>
-#include <iostream>
-#include <vector>
+
+import std;
 
 import lightphi.backend.fake;
 

@@ -4,14 +4,9 @@
  *
  * Operating-system capture, drawing coordinates, and tool behavior stay outside this partition.
  */
-module;
-
-#include <cstdint>
-#include <expected>
-#include <span>
-#include <string_view>
-
 export module lightphi.input:source;
+
+import std;
 
 import :capabilities;
 import :samples;

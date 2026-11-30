@@ -9,14 +9,11 @@ module;
 #include "../backend_apple/apple_delivery_core.h"
 #include "LightPHIMacOSCapture-Swift.h"
 
-#include <cstdint>
-#include <expected>
 #include <gsl/pointers>
-#include <memory>
-#include <new>
-#include <span>
 
 module lightphi.backend;
+
+import std;
 
 namespace lightphi::input
 {

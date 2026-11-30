@@ -4,11 +4,8 @@
  *
  * Runtime source behavior stays in the conformance suite.
  */
-#include <concepts>
-#include <cstdint>
-#include <expected>
-#include <string_view>
-#include <type_traits>
+
+import std;
 
 import lightphi.input;
 

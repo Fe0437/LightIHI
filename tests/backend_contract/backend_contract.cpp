@@ -4,12 +4,8 @@
  *
  * Backend implementation details and physical input stay outside this test.
  */
-#include <concepts>
-#include <cstdint>
-#include <expected>
-#include <memory>
-#include <string_view>
-#include <utility>
+
+import std;
 
 import lightphi.backend;
 

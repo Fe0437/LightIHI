@@ -5,12 +5,9 @@
  * Kept apart from the source because it changes for a different reason: these names grow when a
  * new failure becomes possible, while the source changes when queuing or dispatch does.
  */
-module;
-
-#include <cstdint>
-#include <string_view>
-
 export module lightphi.backend.fake:errors;
+
+import std;
 
 export namespace lightphi::input::fake
 {

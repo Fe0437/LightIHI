@@ -7,18 +7,9 @@
  * from. It needs a person and a device, so it is never part of the automated suite; the steps are in
  * docs/MANUAL_CHECKS.md.
  */
-#include <algorithm>
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
-#include <memory>
-#include <optional>
-#include <span>
-#include <string_view>
 #include <time.h>
+
+import std;
 
 import lightphi.backend;
 
