@@ -1,6 +1,6 @@
 /**
  * {file}
- * {brief} Implements the deterministic preallocated LightPHI input backend.
+ * {brief} Implements the deterministic preallocated LightIHI input backend.
  *
  * No platform event type, thread, timer, or drawing behavior is present here.
  */
@@ -8,11 +8,11 @@ module;
 
 #include <gsl/pointers>
 
-module lightphi.backend.fake;
+module lightihi.backend.fake;
 
 import std;
 
-namespace lightphi::input::fake
+namespace lightihi::pen::fake
 {
     namespace
     {
@@ -33,7 +33,7 @@ namespace lightphi::input::fake
         std::uint32_t           QueueCapacity{};
         std::uint32_t           QueueHead{};
         std::uint32_t           QueueSize{};
-        // std::unique_ptr<T[]> is the owning form of a nothrow dynamic array. LightPHI is compiled
+        // std::unique_ptr<T[]> is the owning form of a nothrow dynamic array. LightIHI is compiled
         // without exceptions, so std::vector cannot report allocation failure and would abort where
         // this backend must return FakeSourceError::OutOfMemory.
         // NOLINTNEXTLINE(cppcoreguidelines-avoid-c-arrays,hicpp-avoid-c-arrays,modernize-avoid-c-arrays)
@@ -258,4 +258,4 @@ namespace lightphi::input::fake
     {
         return _implementation->QueueSize;
     }
-} // namespace lightphi::input::fake
+} // namespace lightihi::pen::fake

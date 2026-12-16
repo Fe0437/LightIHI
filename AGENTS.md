@@ -1,7 +1,7 @@
-# LightPHI development guide
+# LightIHI development guide
 
-LightPHI is a standalone C++23 modules library: a portable pen and tablet input
-interface with one core contract and one automatically selected platform backend.
+LightIHI is a standalone C++23 modules library: a portable input hardware interface
+with one contract for each kind of device and one automatically selected platform backend.
 Read `docs/API_GUIDELINES.md` before changing an exported contract and
 `docs/ARCHITECTURE.md` before moving responsibilities or adding a dependency.
 `docs/PACKAGE_MAP.md` is the physical inventory of where each file belongs.
@@ -21,10 +21,10 @@ Read `docs/API_GUIDELINES.md` before changing an exported contract and
 - The only Python is the documentation build under `tools/docs/`. It is governed by
   `ruff.toml`. `tools/docs/build_docs.py` selects a newer interpreter for the toolchain,
   so that file must keep running under the Python an operating system supplies.
-- Platform types never leave their backend. `source/phi/` is framework-free and must not
-  include AppKit, Windows, or any other operating-system header.
-- A backend implements `IInputSource` and reports only capabilities observed from the
-  device. A production backend never falls back to the fake backend.
+- Platform types never leave their backend. `source/pen/` and `source/gesture/` are
+  framework-free and must not include AppKit, Windows, or any other operating-system header.
+- A backend implements `IInputSource` or `IGestureSource` and reports only what the
+  device observed. A production backend never falls back to the fake backend.
 - The public surface is C++ named modules only. Do not add a C ABI, an Objective-C
   implementation layer, or a runtime backend switch.
 - Do not commit build products, generated reports, or `.guidelines-cache/`.
@@ -32,7 +32,7 @@ Read `docs/API_GUIDELINES.md` before changing an exported contract and
 ## Naming and style
 
 - Module names and namespaces use lowercase dotted/snake-case vocabulary:
-  `lightphi.input` and `lightphi::input`.
+  `lightihi.pen` and `lightihi::pen`.
 - Exported types, enum values, functions, methods, and aggregate fields use `PascalCase`.
 - Abstract interfaces use an `I` prefix. Locals and parameters use `lowerCamelCase`.
 - Private members and helpers use `_camelCase`; source directories and file names use

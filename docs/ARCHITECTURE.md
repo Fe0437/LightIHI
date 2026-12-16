@@ -1,29 +1,37 @@
 # Architecture
 
-LightPHI is a portable C++23 source of pen and tablet observations. It owns
-device capabilities, contact lifecycle, sample identity, correction identity,
-and bounded delivery. It does not own drawing coordinates, tools, strokes,
-rendering, windows, or application policy.
+LightIHI is a portable C++23 source of input hardware observations, one part
+for each kind of device. The pen part owns pen and tablet capabilities, contact
+lifecycle, sample identity, correction identity, and bounded delivery. The
+gesture part owns two-finger pinches, turns and double taps, each with its
+phase, time and place. Neither owns drawing coordinates, tools, strokes,
+rendering, windows, or application policy, such as what a pinch zooms.
 
 ## Backend composition
 
-The stable source contract is the named module `lightphi.input`. Its primary
+The stable source contract is the named module `lightihi.pen`. Its primary
 interface re-exports capability, sample, and source-delivery partitions from
-`source/phi`. A source reports only values observed by its device and backend.
+`source/pen`. A source reports only values observed by its device and backend.
 It does not invent pressure, prediction, correction, tilt, twist, eraser state,
 or hover state.
 
-Concrete backends implement `IInputSource`. Their operating-system and vendor
-types stay private. Applications depend on `LightPHI::LightPHI` plus one
-`LightPHI::Backend` target. CMake selects that target from the target operating
-system. Applications always import `lightphi.backend`; they do not select or
+The gesture contract is the named module `lightihi.gesture` in `source/gesture`.
+A gesture source delivers each gesture at once and keeps no queue: a gesture
+says how much the fingers moved since the last report, so a late one is no
+better than none, and the receiver only takes note of it.
+
+Concrete backends implement `IInputSource`, and `IGestureSource` where the
+platform reports gestures. Their operating-system and vendor
+types stay private. Applications depend on `LightIHI::LightIHI` plus one
+`LightIHI::Backend` target. CMake selects that target from the target operating
+system. Applications always import `lightihi.backend`; they do not select or
 name its implementation.
 
 ```text
 application receiver
         ^
         | InputBatch
-lightphi.backend
+lightihi.backend
         ^
         | framework-free values
 platform adapter
@@ -36,11 +44,11 @@ The fake backend exists so a consumer can test its receiver without a device. Th
 macOS source needs a main thread with an active `NSApplication`, so it cannot run
 in continuous integration at all; the fake is how input-handling code gets tested
 there. `examples/scripted_input/scripted_input.cpp` is the pattern to copy. It is not eligible for
-automatic production selection, and a consumer that adds LightPHI as a
-subdirectory must ask for it with `LIGHTPHI_BUILD_FAKE_BACKEND=ON`.
+automatic production selection, and a consumer that adds LightIHI as a
+subdirectory must ask for it with `LIGHTIHI_BUILD_FAKE_BACKEND=ON`.
 
-Its separate `LightPHI::FakeBackend` target
-and `lightphi.backend.fake` module own a fixed queue and sample arena allocated
+Its separate `LightIHI::FakeBackend` target
+and `lightihi.backend.fake` module own a fixed queue and sample arena allocated
 by `FakeInputSource::Create`. `Enqueue` copies into that storage. `DispatchNext`
 is synchronous and performs no allocation. A busy receiver retains the exact
 delivery for retry and never causes a wait. Receiver rejection abandons the
@@ -50,25 +58,25 @@ contact the receiver has seen open, as the macOS source does.
 
 `Enqueue` refuses a script no device could produce by checking it with
 `ValidateBatch`, the same public check a test or a receiver can run against any
-source. The delivery rules are therefore written once, in `lightphi.input`, and
+source. The delivery rules are therefore written once, in `lightihi.pen`, and
 the fake cannot drift from them.
 
-Tests and examples import only `lightphi.input` or the automatically selected
-`lightphi.backend`. Three files deliberately name a concrete component; they are
+Tests and examples import only `lightihi.pen` or the automatically selected
+`lightihi.backend`. Three files deliberately name a concrete component; they are
 listed under [verification](#verification).
 
 ### macOS and Swift interoperability
 
-The macOS composition selects `LightPHI::Backend` and `lightphi.backend`.
+The macOS composition selects `LightIHI::Backend` and `lightihi.backend`.
 CMake builds three implementation pieces behind that public target:
 
-- `LightPHIMacOSCapture` is a private Swift static library. It owns the AppKit
+- `LightIHIMacOSCapture` is a private Swift static library. It owns the AppKit
   event monitor and the retained Swift monitor object.
-- `LightPHIAppleInput` is a private, framework-free C++ static library. It owns
+- `LightIHIAppleInput` is a private, framework-free C++ static library. It owns
   contact state and bounded delivery shared by Apple platforms.
-- `LightPHIBackend` is the C++ module adapter. It implements `InputSource`, owns
-  both private pieces, and translates internal deliveries to the portable
-  receiver contract.
+- `LightIHIBackend` is the C++ module adapter. It implements `InputSource` and
+  `GestureSource`, owns the private pieces, and translates internal deliveries
+  to the portable receiver contracts.
 
 The private pieces talk through two abstract interfaces rather than erased
 pointers. `IEventTarget` receives captured events; `AppleDeliveryCore` implements
@@ -77,13 +85,19 @@ it. `AppleEventSink` stays a concrete non-polymorphic type because Swift holds i
 by raw pointer and calls its methods directly; the dispatch happens inside C++,
 where Swift cannot see it.
 
-Swift imports `apple_event_sink.h` through the private
-`LightPHIAppleInterop` Clang module map. The sink accepts only integer, floating
+Gestures use their own sink, `AppleGestureSink` in `apple_gesture_sink.h`, which
+hands each captured gesture to `IGestureTarget`; `GestureSource` implements that
+target, checks the values and calls the receiver. `MacOSGestureMonitor.swift`
+reports only gestures that start over a window's content view, and leaves each
+event to the application too.
+
+Swift imports `apple_event_sink.h` and `apple_gesture_sink.h` through the private
+`LightIHIAppleInterop` Clang module map. The sink accepts only integer, floating
 point, Boolean, and framework-free C++ values. CMake enables Swift C++
-interoperability and asks Swift to generate `LightPHIMacOSCapture-Swift.h`.
+interoperability and asks Swift to generate `LightIHIMacOSCapture-Swift.h`.
 `macos_backend.cpp` includes that generated header to create, start, stop, and
 release the Swift monitor. No AppKit or Swift ownership type crosses
-`lightphi.backend` or `lightphi.input`.
+`lightihi.backend` or `lightihi.pen`.
 
 ```text
 NSEvent
@@ -163,7 +177,7 @@ across deliveries.
 
 ## API and build-boundary policy
 
-LightPHI is source-built with the C++23 consumer that selects it. It does not
+LightIHI is source-built with the C++23 consumer that selects it. It does not
 provide a C ABI, a dynamically loaded plugin ABI, or cross-toolchain binary
 compatibility. The core and backend are shared targets built in the same CMake
 graph, matching LightRHI's separation of a backend-neutral contract from a
@@ -171,7 +185,7 @@ concrete backend. Consumers rebuild when an exported module contract changes.
 
 API compile tests lock the required concepts and signatures through the core
 and automatically selected backend targets. Hard-coded standard-library and
-class sizes are intentionally absent. Exceptions are disabled in LightPHI
+class sizes are intentionally absent. Exceptions are disabled in LightIHI
 targets. Allocation and platform objects never cross the source interface.
 
 Calls concerning one source are serialized by the owner. A receiver borrows a
@@ -189,22 +203,22 @@ selected as a production fallback.
 
 An iOS backend is not present. UIKit requires capture to attach to an
 application-owned view or responder, unlike the self-contained AppKit event
-monitor. Its future attachment contract must remain outside `lightphi.input`.
+monitor. Its future attachment contract must remain outside `lightihi.pen`.
 
 ## Verification
 
 Tests fall into two groups, and the difference is deliberate.
 
 Consumer tests see only what an application sees. The input contract test imports
-only `lightphi.input`. The backend contract test imports only `lightphi.backend`
+only `lightihi.pen`. The backend contract test imports only `lightihi.backend`
 and links the backend CMake selected. Neither names a concrete backend. Examples
 are consumers too and use the same selected contract.
 
 Component tests verify one implementation piece directly, so they must name it.
-`tests/fake_contract/fake_contract.cpp` imports `lightphi.backend.fake`,
-`tests/apple_delivery_contract/apple_delivery_contract.cpp` links the private `LightPHIAppleInput` target
+`tests/fake_contract/fake_contract.cpp` imports `lightihi.backend.fake`,
+`tests/apple_delivery_contract/apple_delivery_contract.cpp` links the private `LightIHIAppleInput` target
 and includes its header, and `tests/macos_capture_fixtures.swift` imports the
-private `LightPHIMacOSCapture` Swift module to replay AppKit events through it.
+private `LightIHIMacOSCapture` Swift module to replay AppKit events through it.
 
 `examples/scripted_input/scripted_input.cpp` names the fake source for the same reason: its whole
 subject is how a consumer scripts deterministic input, which it cannot show without
@@ -214,7 +228,7 @@ Those four are the complete list. No application, and no other test or example, 
 select a concrete backend.
 
 `tests/manual/` holds checks a person runs with a real device. The pen check is a
-consumer: it imports only `lightphi.backend`, and its window helper uses the capture
+consumer: it imports only `lightihi.backend`, and its window helper uses the capture
 module only to record events in the fixture format. It is built on request and never
 registered with CTest. [Manual checks](MANUAL_CHECKS.md) says when to run it.
 

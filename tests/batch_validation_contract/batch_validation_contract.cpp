@@ -2,15 +2,15 @@
  * {file}
  * {brief} Proves ValidateBatch names the exact delivery rule each impossible batch breaks.
  *
- * It sees lightphi.input only. Whether a particular backend obeys the rules is checked where that
+ * It sees lightihi.pen only. Whether a particular backend obeys the rules is checked where that
  * backend is tested.
  */
 
 import std;
 
-import lightphi.input;
+import lightihi.pen;
 
-using namespace lightphi::input;
+using namespace lightihi::pen;
 
 namespace
 {

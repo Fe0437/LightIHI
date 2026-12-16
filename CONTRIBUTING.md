@@ -25,5 +25,5 @@ source. The rules a change must satisfy are in
 
 Do not commit build products. A maintainer review is required before merge.
 Changes to an exported module API need an explicit compatibility review.
-LightPHI is compiled with its consumer and does not promise binary compatibility
+LightIHI is compiled with its consumer and does not promise binary compatibility
 between builds or toolchains.

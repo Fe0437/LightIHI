@@ -6,7 +6,7 @@
  * is tested on its own in apple_delivery_contract.cpp.
  */
 import AppKit
-import LightPHIMacOSCapture
+import LightIHIMacOSCapture
 
 /// AppKit stores pressure in 1/255 steps and tilt in 1/32767 steps, so a value rebuilt from a
 /// fixture is only as exact as those.
@@ -65,7 +65,7 @@ struct MacOSCaptureFixtures {
     static func main() {
         let paths = CommandLine.arguments.dropFirst()
         guard !paths.isEmpty else {
-            FileHandle.standardError.write("usage: lightphi_macos_capture_fixtures FIXTURE.json...\n".data(using: .utf8)!)
+            FileHandle.standardError.write("usage: lightihi_macos_capture_fixtures FIXTURE.json...\n".data(using: .utf8)!)
             exit(2)
         }
         var failed = false

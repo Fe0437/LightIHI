@@ -1,21 +1,21 @@
 /**
  * {file}
- * {brief} Adapts Swift AppKit capture to the LightPHI input source contract.
+ * {brief} Adapts Swift AppKit capture to the LightIHI input source contract.
  *
  * Framework objects and Swift ownership never cross the exported module API.
  */
 module;
 
 #include "../backend_apple/apple_delivery_core.h"
-#include "LightPHIMacOSCapture-Swift.h"
+#include "LightIHIMacOSCapture-Swift.h"
 
 #include <gsl/pointers>
 
-module lightphi.backend;
+module lightihi.backend;
 
 import std;
 
-namespace lightphi::input
+namespace lightihi::pen
 {
     namespace
     {
@@ -149,25 +149,25 @@ namespace lightphi::input
         {
             if (Monitor != nullptr)
             {
-                LightPHIMacOSCapture::destroyAppleInputMonitor(Monitor);
+                LightIHIMacOSCapture::destroyAppleInputMonitor(Monitor);
             }
-            Monitor = LightPHIMacOSCapture::createAppleInputMonitor(&Sink, AcceptPointerFallback);
-            return Monitor != nullptr && LightPHIMacOSCapture::startAppleInputMonitor(Monitor);
+            Monitor = LightIHIMacOSCapture::createAppleInputMonitor(&Sink, AcceptPointerFallback);
+            return Monitor != nullptr && LightIHIMacOSCapture::startAppleInputMonitor(Monitor);
         }
 
         void StopCapture() noexcept
         {
             if (Monitor != nullptr)
             {
-                LightPHIMacOSCapture::stopAppleInputMonitor(Monitor);
-                LightPHIMacOSCapture::destroyAppleInputMonitor(Monitor);
+                LightIHIMacOSCapture::stopAppleInputMonitor(Monitor);
+                LightIHIMacOSCapture::destroyAppleInputMonitor(Monitor);
                 Monitor = nullptr;
             }
         }
 
         apple_detail::AppleDeliveryCore Core;
         apple_detail::AppleEventSink    Sink;
-        // std::unique_ptr<T[]> is the owning form of a nothrow dynamic array. LightPHI is compiled
+        // std::unique_ptr<T[]> is the owning form of a nothrow dynamic array. LightIHI is compiled
         // without exceptions, so std::vector cannot report allocation failure and would abort where
         // this backend must return an InputSourceCreationError.
         // NOLINTNEXTLINE(cppcoreguidelines-avoid-c-arrays,hicpp-avoid-c-arrays,modernize-avoid-c-arrays)
@@ -247,4 +247,4 @@ namespace lightphi::input
         state.Core.Stop();
         state.Receiver = nullptr;
     }
-} // namespace lightphi::input
+} // namespace lightihi::pen

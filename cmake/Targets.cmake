@@ -1,4 +1,4 @@
-# The single policy every LightPHI-owned C++ target follows.
+# The single policy every LightIHI-owned C++ target follows.
 #
 # Call this instead of repeating warnings, the exception/RTTI policy, sanitizer wiring and the
 # library version properties at each target. Shared libraries additionally get the project version
@@ -7,10 +7,10 @@
 include(${CMAKE_CURRENT_LIST_DIR}/Warnings.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/Sanitizers.cmake)
 
-function(lightphi_configure_target target)
-  lightphi_set_warnings(${target})
-  lightphi_disable_exceptions(${target})
-  lightphi_apply_enabled_sanitizers(${target})
+function(lightihi_configure_target target)
+  lightihi_set_warnings(${target})
+  lightihi_disable_exceptions(${target})
+  lightihi_apply_enabled_sanitizers(${target})
 
   target_compile_features(${target} PUBLIC cxx_std_23)
   set_target_properties(${target} PROPERTIES CXX_EXTENSIONS OFF)
@@ -26,10 +26,10 @@ endfunction()
 
 # A program is one folder: every C++ source in it, so adding a file to the folder never changes the
 # build. `folder` is relative to the calling CMakeLists.txt.
-function(lightphi_add_program target folder)
+function(lightihi_add_program target folder)
   file(GLOB sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${folder}/*.cpp")
   if(NOT sources)
-    message(FATAL_ERROR "[LightPHI] ${target} has no source under ${folder}")
+    message(FATAL_ERROR "[LightIHI] ${target} has no source under ${folder}")
   endif()
   add_executable(${target} ${sources})
 endfunction()

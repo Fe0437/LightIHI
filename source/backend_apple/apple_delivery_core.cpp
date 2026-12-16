@@ -11,7 +11,7 @@
 #include <new>
 #include <numbers>
 
-namespace lightphi::input::apple_detail
+namespace lightihi::pen::apple_detail
 {
     namespace
     {
@@ -309,4 +309,4 @@ namespace lightphi::input::apple_detail
         _resetContact();
         _target->Failed(failure);
     }
-} // namespace lightphi::input::apple_detail
+} // namespace lightihi::pen::apple_detail

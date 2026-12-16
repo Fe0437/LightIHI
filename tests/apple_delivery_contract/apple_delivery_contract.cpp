@@ -2,7 +2,7 @@
  * {file}
  * {brief} Proves the private Apple delivery core enforces its bounded contact contract.
  *
- * AppKit capture, Swift ownership, and the public LightPHI modules stay outside this test. The
+ * AppKit capture, Swift ownership, and the public LightIHI modules stay outside this test. The
  * core is framework-free, so every case here runs without an NSApplication or a real device.
  */
 #include "apple_delivery_core.h"
@@ -12,7 +12,7 @@
 #include <numbers>
 #include <vector>
 
-using namespace lightphi::input::apple_detail;
+using namespace lightihi::pen::apple_detail;
 
 namespace
 {

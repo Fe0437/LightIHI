@@ -8,10 +8,10 @@
 
 import std;
 
-import lightphi.backend.fake;
+import lightihi.backend.fake;
 
-using namespace lightphi::input;
-using namespace lightphi::input::fake;
+using namespace lightihi::pen;
+using namespace lightihi::pen::fake;
 
 namespace
 {

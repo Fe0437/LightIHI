@@ -1,16 +1,18 @@
 # Glossary
 
-These are the stable meanings of the terms LightPHI uses. A guide may explain how
+These are the stable meanings of the terms LightIHI uses. A guide may explain how
 terms relate. It never gives a term a different meaning.
 
 ## Source and receiver
 
-**Source** — an object that produces pen observations, declared by `IInputSource`.
-A source has three operations: report its capabilities, start with a receiver, and
-stop. Everything else about it is backend-specific.
+**Source** — an object that produces observations of one kind of device. A pen source
+is declared by `IInputSource`; a gesture source by `IGestureSource`.
+A pen source has three operations: report its capabilities, start with a receiver,
+and stop; a gesture source only starts and stops. Everything else about a source is
+backend-specific.
 
 **Receiver** — the consumer's object that consumes observations, declared by
-`IInputReceiver`. A source calls it synchronously and never from another thread.
+`IInputReceiver` or `IGestureReceiver`. A source calls it synchronously and never from another thread.
 
 **Backend** — one concrete implementation of a source. CMake selects one for the
 target platform. There is no backend option in application code and no runtime
@@ -118,3 +120,17 @@ input is flowing.
 **Delivery core** — `AppleDeliveryCore`, the framework-free state machine shared by
 Apple backends. It owns contact identity, ordinals, sequences, and the bounded
 queue. It has no AppKit dependency, so it is tested directly.
+
+## Gestures
+
+**Gesture** — `GestureEvent`: one report of what two fingers did on a trackpad or a
+touch surface, with its time and place. It is a pinch, a turn or a double tap.
+
+**Gesture phase** — where a pinch or turn is in its life: begin, update, end, or
+cancel when the system takes it back. It uses the same words as the contact phase.
+
+**Pinch** — `Pinched`: the fingers moved apart or together. Its scale is how much
+larger their spread is than at the last report, so 1 means no change.
+
+**Turn** — `Rotated`: the fingers turned around each other. Its radians are how far
+since the last report, clockwise on the screen.

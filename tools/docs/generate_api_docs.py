@@ -718,7 +718,7 @@ def parse_file(path: Path, root: Path) -> FileDoc | None:
     source = path.read_text(encoding="utf-8")
     blanked = _blank_comments(source)
 
-    # The trailing group captures a module partition, as in `lightphi.input:samples`. A partition
+    # The trailing group captures a module partition, as in `lightihi.pen:samples`. A partition
     # belongs to the package its primary module names, which `_package_key` resolves.
     module_match = re.search(r"^export\s+module\s+([\w.]+(?::[\w.]+)?)\s*;", source, re.MULTILINE)
     module = module_match.group(1) if module_match else ""
@@ -1180,8 +1180,8 @@ PACKAGE_TITLES: dict = CONFIG["package_titles"]
 def _package_key(document: FileDoc) -> str:
     """The package a translation unit belongs to.
 
-    A partition is grouped with the module it belongs to, so `lightphi.input:samples` lands in the
-    same package as `lightphi.input`. A module with a single component is its own package, which is
+    A partition is grouped with the module it belongs to, so `lightihi.pen:samples` lands in the
+    same package as `lightihi.pen`. A module with a single component is its own package, which is
     what a library named after its one module needs.
     """
     if document.module:

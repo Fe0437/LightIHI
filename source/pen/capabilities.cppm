@@ -9,19 +9,19 @@ module;
 // Tells clang that any combination of the enumerators is a valid value, so its analyzer does not
 // report a mask as out of range. Other compilers have no such attribute and need none.
 #ifdef __clang__
-#define LIGHTPHI_FLAG_ENUM [[clang::flag_enum]]
+#define LIGHTIHI_FLAG_ENUM [[clang::flag_enum]]
 #else
-#define LIGHTPHI_FLAG_ENUM
+#define LIGHTIHI_FLAG_ENUM
 #endif
 
-export module lightphi.input:capabilities;
+export module lightihi.pen:capabilities;
 
 import std;
 
-export namespace lightphi::input
+export namespace lightihi::pen
 {
     /** {brief} One runtime feature reported by an input source. */
-    enum class LIGHTPHI_FLAG_ENUM InputCapability : std::uint16_t
+    enum class LIGHTIHI_FLAG_ENUM InputCapability : std::uint16_t
     {
         None       = 0U,       ///< Reports no optional input features.
         Pressure   = 1U << 0U, ///< Reports normalized physical force.
@@ -102,4 +102,4 @@ export namespace lightphi::input
         }
         return "Unknown";
     }
-} // namespace lightphi::input
+} // namespace lightihi::pen

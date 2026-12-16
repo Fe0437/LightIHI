@@ -6,14 +6,14 @@
  * a sample carries, this says whether a source was entitled to carry it. A field populated by a
  * device that does not report it is the failure worth naming, and naming it is what these are for.
  */
-export module lightphi.input:validation;
+export module lightihi.pen:validation;
 
 import std;
 
 import :capabilities;
 import :samples;
 
-export namespace lightphi::input
+export namespace lightihi::pen
 {
     /** {brief} One field inspected while validating an input sample. */
     enum class InputSampleField : std::uint8_t
@@ -223,4 +223,4 @@ export namespace lightphi::input
         }
         return {};
     }
-} // namespace lightphi::input
+} // namespace lightihi::pen

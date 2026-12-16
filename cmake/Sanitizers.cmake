@@ -1,18 +1,18 @@
-# Optional sanitizer instrumentation for LightPHI-owned C++ targets.
+# Optional sanitizer instrumentation for LightIHI-owned C++ targets.
 #
 # The presets turn these on; nothing is instrumented by default. Compile options stay PRIVATE, link
-# options are PUBLIC so a consumer that links an instrumented LightPHI also links its runtime.
+# options are PUBLIC so a consumer that links an instrumented LightIHI also links its runtime.
 
-option(LIGHTPHI_ENABLE_ASAN "Instrument LightPHI targets with AddressSanitizer" OFF)
-option(LIGHTPHI_ENABLE_UBSAN "Instrument LightPHI targets with UndefinedBehaviorSanitizer" OFF)
-option(LIGHTPHI_ENABLE_TSAN "Instrument LightPHI targets with ThreadSanitizer" OFF)
+option(LIGHTIHI_ENABLE_ASAN "Instrument LightIHI targets with AddressSanitizer" OFF)
+option(LIGHTIHI_ENABLE_UBSAN "Instrument LightIHI targets with UndefinedBehaviorSanitizer" OFF)
+option(LIGHTIHI_ENABLE_TSAN "Instrument LightIHI targets with ThreadSanitizer" OFF)
 
-function(lightphi_enable_sanitizer target sanitizer)
+function(lightihi_enable_sanitizer target sanitizer)
   if(MSVC)
     if(sanitizer STREQUAL "asan")
       target_compile_options(${target} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:/fsanitize=address>")
     else()
-      message(WARNING "[LightPHI] Sanitizer '${sanitizer}' is not supported on MSVC")
+      message(WARNING "[LightIHI] Sanitizer '${sanitizer}' is not supported on MSVC")
     endif()
     return()
   endif()
@@ -25,21 +25,21 @@ function(lightphi_enable_sanitizer target sanitizer)
   elseif(sanitizer STREQUAL "tsan")
     list(APPEND flags -fsanitize=thread)
   else()
-    message(FATAL_ERROR "[LightPHI] Unknown sanitizer: ${sanitizer}")
+    message(FATAL_ERROR "[LightIHI] Unknown sanitizer: ${sanitizer}")
   endif()
 
   target_compile_options(${target} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${flags}>")
   target_link_options(${target} PUBLIC ${flags})
 endfunction()
 
-function(lightphi_apply_enabled_sanitizers target)
-  if(LIGHTPHI_ENABLE_ASAN)
-    lightphi_enable_sanitizer(${target} asan)
+function(lightihi_apply_enabled_sanitizers target)
+  if(LIGHTIHI_ENABLE_ASAN)
+    lightihi_enable_sanitizer(${target} asan)
   endif()
-  if(LIGHTPHI_ENABLE_UBSAN)
-    lightphi_enable_sanitizer(${target} ubsan)
+  if(LIGHTIHI_ENABLE_UBSAN)
+    lightihi_enable_sanitizer(${target} ubsan)
   endif()
-  if(LIGHTPHI_ENABLE_TSAN)
-    lightphi_enable_sanitizer(${target} tsan)
+  if(LIGHTIHI_ENABLE_TSAN)
+    lightihi_enable_sanitizer(${target} tsan)
   endif()
 endfunction()

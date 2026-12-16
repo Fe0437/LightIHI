@@ -1,5 +1,5 @@
 /**
- * The file format for AppKit events and what LightPHI makes of them.
+ * The file format for AppKit events and what LightIHI makes of them.
  *
  * The fixture test replays these files and the manual pen check writes them, so a recording from a
  * real device becomes a regression test without being retyped. Only the values the macOS backend
@@ -18,7 +18,7 @@ struct AppKitEventFixture: Codable {
         var event: Event
         /// For a proximity event: the capability bits it should report.
         var capabilities: UInt16?
-        /// For a mouse event: what it should become, or nil when LightPHI ignores it.
+        /// For a mouse event: what it should become, or nil when LightIHI ignores it.
         var captured: Captured?
     }
 

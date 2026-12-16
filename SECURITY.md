@@ -1,6 +1,6 @@
 # Security policy
 
-Report a vulnerability with the private security-advisory form in the LightPHI
+Report a vulnerability with the private security-advisory form in the LightIHI
 GitHub repository. Do not open a public issue for an undisclosed vulnerability.
 
 Include the affected revision, a minimal reproducer, expected impact, and any

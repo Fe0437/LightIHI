@@ -1,17 +1,17 @@
 /**
  * The window, hardware description and event recording of the manual pen check.
  *
- * pen_check.cpp drives LightPHI and judges what it delivers. This file only gives the pen somewhere
+ * pen_check.cpp drives LightIHI and judges what it delivers. This file only gives the pen somewhere
  * to draw, shows the strokes so the person sees the pen is read, says which machine and tablet the
  * numbers came from, and records the raw AppKit events so a real session can be replayed later as a
  * fixture.
  */
 import AppKit
-import LightPHIMacOSCapture
+import LightIHIMacOSCapture
 
-/// Draws each stroke as LightPHI translates it, thicker with pressure, and a short line from the tip
+/// Draws each stroke as LightIHI translates it, thicker with pressure, and a short line from the tip
 /// towards where the top of the pen leans. It is feedback for the person only: the check judges
-/// what LightPHI delivers.
+/// what LightIHI delivers.
 private final class StrokeView: NSView {
     private struct Segment {
         let from: CGPoint
@@ -77,7 +77,7 @@ private final class PenCheckSession: NSObject, NSWindowDelegate {
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 600),
                           styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
         super.init()
-        window.title = "LightPHI pen check: follow docs/MANUAL_CHECKS.md, then close this window"
+        window.title = "LightIHI pen check: follow docs/MANUAL_CHECKS.md, then close this window"
         window.delegate = self
         window.contentView = strokes
         window.isReleasedWhenClosed = false
@@ -152,7 +152,7 @@ private final class PenCheckSession: NSObject, NSWindowDelegate {
             NSEvent.removeMonitor(monitor)
         }
         if let recordPath {
-            let fixture = AppKitEventFixture(source: hardware, description: "Recorded by lightphi_pen_check.",
+            let fixture = AppKitEventFixture(source: hardware, description: "Recorded by lightihi_pen_check.",
                                              entries: entries)
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -170,8 +170,8 @@ private final class PenCheckSession: NSObject, NSWindowDelegate {
 
 private var session: PenCheckSession?
 
-/// Create the application and its window, so LightPHI can be started on the main thread.
-@_cdecl("lightphi_pen_check_open")
+/// Create the application and its window, so LightIHI can be started on the main thread.
+@_cdecl("lightihi_pen_check_open")
 public func penCheckOpen(_ recordPath: UnsafePointer<CChar>?) {
     _ = NSApplication.shared
     NSApp.setActivationPolicy(.regular)
@@ -180,13 +180,13 @@ public func penCheckOpen(_ recordPath: UnsafePointer<CChar>?) {
 }
 
 /// Run until the person closes the window.
-@_cdecl("lightphi_pen_check_run")
+@_cdecl("lightihi_pen_check_run")
 public func penCheckRun() {
     NSApp.run()
 }
 
 /// The machine, operating system and tablets seen; the caller frees the returned string.
-@_cdecl("lightphi_pen_check_hardware")
+@_cdecl("lightihi_pen_check_hardware")
 public func penCheckHardware() -> UnsafeMutablePointer<CChar>? {
     strdup(session?.hardware ?? "unknown")
 }

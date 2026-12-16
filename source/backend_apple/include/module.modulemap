@@ -1,4 +1,5 @@
-module LightPHIAppleInterop {
+module LightIHIAppleInterop {
   header "../apple_event_sink.h"
+  header "../apple_gesture_sink.h"
   requires cplusplus
 }

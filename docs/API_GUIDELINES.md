@@ -65,9 +65,17 @@ independent yes/no bits ends with `Flags`.
 
 Use RAII and standard smart pointers for ownership. Do not use raw `new` or
 `delete`; make an owned object with `std::make_unique`. When a factory must be
-the only way to build its object, use the passkey idiom: the constructor is
-public but takes a private `PassKey` type whose default constructor is
-`explicit`, so only the class can make one. Code built without exceptions that
+the only way to build its object, make the constructor private and return the
+object by value, in `std::expected`. A class that hides its parts behind
+`struct Impl;` keeps them in a value that owns one object on the heap, such as
+C++26 `std::indirect`, never in a `std::unique_ptr`: the parts keep their
+addresses when the object moves, so it can be returned by value, and a const
+object gives only const parts. Declare one `public` section first and one
+`private` section last, which holds `struct Impl;`, the private constructor and
+the member. Where the object must live on the heap anyway, as when it is shared,
+the factory may instead return the pointer and use the passkey idiom: the
+constructor is public but takes a private `PassKey` type whose default
+constructor is `explicit`, so only the class can make one. Code built without exceptions that
 must report a failed allocation instead passes `new (std::nothrow)` straight
 into the `std::unique_ptr` and checks it. Use references for required borrowed objects and plain pointers only
 when null is meaningful. A required borrowed object kept in a field is a
@@ -103,6 +111,27 @@ An interface lives with the stable concept that owns the contract. Avoid generic
 packages named `types`, `interfaces`, `common`, `helpers`, `utilities`, or
 `adapters`. Use inheritance only for a real runtime boundary; otherwise prefer
 composition, tagged values, or variants.
+
+Never add behaviour to a class by inheriting it. A class inherits only interfaces:
+no data, and no method with a body, not even an empty default. A capability that
+some implementations lack is its own interface, which those implementations do
+not have; it is never a default method. Split an interface whose methods serve
+different callers into one interface per role. Add behaviour by composition: a
+static decorator, a template that wraps a type and costs what the type costs, a
+strategy, or a behaviour the class holds.
+
+```cpp
+// A source implements the roles it has. One that cannot seek does not
+// implement ISeekable, instead of refusing from a default Seek.
+class FileSource final : public IReader, public ISeekable { ... };
+class PipeSource final : public IReader { ... };
+```
+
+Name an interface or a concept by the capability it adds, never by what a caller
+uses it for: `IResettable`, not `IContactState`; `IReadable`, not `IConfigSource`.
+What the capability is used for is said by the type that implements it and by the
+code that calls it. Before writing a new one, look for an interface that already
+names the capability and reuse it.
 
 Dependencies point toward stable contracts. Platform, framework, backend, and
 transport types stay inside their integration boundary unless the public contract
@@ -141,7 +170,7 @@ current requirement.
 The public API uses C++23 named modules and is compiled with its consumer.
 
 Follow the C++ Core Guidelines unless a rule below provides a more specific
-LightPHI contract.
+LightIHI contract.
 
 - Use fixed-width integers for stable identities and enum storage.
 - Exceptions stay disabled.

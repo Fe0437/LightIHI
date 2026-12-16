@@ -3,15 +3,15 @@
  * UIKit capture is separate because it must attach to an application-owned view.
  */
 import AppKit
-import LightPHIAppleInterop
+import LightIHIAppleInterop
 
 // Only the functions marked @_expose(Cxx) reach the generated C++ header; the C++ side needs nothing
 // else, and the rest of this file names AppKit types C++ cannot spell.
-public typealias CapturedEvent = lightphi.input.apple_detail.CapturedEvent
+public typealias CapturedEvent = lightihi.pen.apple_detail.CapturedEvent
 // Only the functions marked @_expose(Cxx) reach the generated C++ header; the C++ side needs nothing
 // else, and the rest of this file names AppKit types C++ cannot spell.
-public typealias CapturedEventKind = lightphi.input.apple_detail.CapturedEventKind
-private typealias CapturedCapability = lightphi.input.apple_detail.CapturedCapability
+public typealias CapturedEventKind = lightihi.pen.apple_detail.CapturedEventKind
+private typealias CapturedCapability = lightihi.pen.apple_detail.CapturedCapability
 
 private enum AppKitTabletCapability {
     static let tiltX = 0x0080
@@ -26,7 +26,7 @@ private enum AppKitTabletCapability {
 /// stays busy. A millisecond is well under one display frame, so the wait cannot be seen.
 private let busyRetryDelay = DispatchTimeInterval.milliseconds(1)
 
-/// The LightPHI capabilities an AppKit tablet reports in its proximity capability mask. Every tablet
+/// The LightIHI capabilities an AppKit tablet reports in its proximity capability mask. Every tablet
 /// reports where the pen is while it is near the surface, so every one hovers.
 public func mapAppKitCapabilities(_ mask: Int, eraser: Bool) -> UInt16 {
     var capabilities = CapturedCapability.Timestamp.rawValue | CapturedCapability.Hover.rawValue
@@ -47,7 +47,7 @@ public func mapAppKitCapabilities(_ mask: Int, eraser: Bool) -> UInt16 {
     return capabilities
 }
 
-/// The contact event one AppKit mouse event stands for, or nil for an event LightPHI ignores.
+/// The contact event one AppKit mouse event stands for, or nil for an event LightIHI ignores.
 ///
 /// Only a tablet point carries pen measurements. AppKit reports a pressed mouse at full pressure,
 /// which nothing measured, so an ordinary pointer contributes its position and time and nothing
@@ -99,7 +99,7 @@ private struct WeakWindow {
 }
 
 private final class MacOSInputMonitor {
-    private let sink: UnsafeMutablePointer<lightphi.input.apple_detail.AppleEventSink>
+    private let sink: UnsafeMutablePointer<lightihi.pen.apple_detail.AppleEventSink>
     private let acceptPointerFallback: Bool
     private var eventMonitor: Any?
     private var resignObserver: NSObjectProtocol?
@@ -112,30 +112,8 @@ private final class MacOSInputMonitor {
     private var retryScheduled = false
 
     init(sink: UnsafeMutableRawPointer, acceptPointerFallback: Bool) {
-        self.sink = sink.assumingMemoryBound(to: lightphi.input.apple_detail.AppleEventSink.self)
+        self.sink = sink.assumingMemoryBound(to: lightihi.pen.apple_detail.AppleEventSink.self)
         self.acceptPointerFallback = acceptPointerFallback
-    }
-
-    /// The event position with the origin at the top left of the content view.
-    ///
-    /// AppKit measures a window from its bottom left and LightPHI reports from the top left, which
-    /// is what every other backend and every consumer already uses. Converting here keeps that
-    /// difference inside the one backend that has it.
-    private func topLeftLocation(_ event: NSEvent) -> CGPoint {
-        let location = event.locationInWindow
-        guard let view = event.window?.contentView else {
-            return location
-        }
-        let inView = view.convert(location, from: nil)
-        return view.isFlipped ? inView : CGPoint(x: inView.x, y: view.bounds.height - inView.y)
-    }
-
-    /// Whether the event lies over the content view of its window.
-    private func isOverContent(_ event: NSEvent) -> Bool {
-        guard let view = event.window?.contentView else {
-            return false
-        }
-        return view.bounds.contains(view.convert(event.locationInWindow, from: nil))
     }
 
     func start() -> Bool {

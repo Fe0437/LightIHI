@@ -6,10 +6,11 @@
     ]
   ],
   "package_titles": {
-    "input": "Input contract",
+    "pen": "Pen contract",
+    "gesture": "Gesture contract",
     "backend": "Backends"
   },
-  "repository_url": "https://github.com/Fe0437/LightPHI/blob/main",
+  "repository_url": "https://github.com/Fe0437/LightIHI/blob/main",
   "intro": [
     "Unfamiliar with a term? The {doc}`../GLOSSARY` fixes the meaning of *contact*,",
     "*batch*, *sample* and *capability*, which the declarations below use throughout.",

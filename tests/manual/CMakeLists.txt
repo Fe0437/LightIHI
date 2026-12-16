@@ -1,14 +1,14 @@
 # Checks that need a person and a real device. Built only on request and never registered with
 # CTest; docs/MANUAL_CHECKS.md says when and how to run them.
 
-if(NOT TARGET LightPHIMacOSCapture)
+if(NOT TARGET LightIHIMacOSCapture)
   return()
 endif()
 
-add_library(lightphi_pen_check_window STATIC PenCheckWindow.swift ../support/AppKitEventFixture.swift)
-target_compile_options(lightphi_pen_check_window PRIVATE ${LIGHTPHI_SWIFT_INTEROP_OPTIONS})
-target_link_libraries(lightphi_pen_check_window PUBLIC LightPHIMacOSCapture Microsoft.GSL::GSL "-framework AppKit")
+add_library(lightihi_pen_check_window STATIC PenCheckWindow.swift ../support/AppKitEventFixture.swift)
+target_compile_options(lightihi_pen_check_window PRIVATE ${LIGHTIHI_SWIFT_INTEROP_OPTIONS})
+target_link_libraries(lightihi_pen_check_window PUBLIC LightIHIMacOSCapture Microsoft.GSL::GSL "-framework AppKit")
 
-lightphi_add_program(lightphi_pen_check pen_check)
-target_link_libraries(lightphi_pen_check PRIVATE LightPHI::Backend lightphi_pen_check_window)
-lightphi_configure_target(lightphi_pen_check)
+lightihi_add_program(lightihi_pen_check pen_check)
+target_link_libraries(lightihi_pen_check PRIVATE LightIHI::Backend lightihi_pen_check_window)
+lightihi_configure_target(lightihi_pen_check)

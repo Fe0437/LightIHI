@@ -40,7 +40,7 @@ The report is printed when the window closes and appended, under the date, to
 
 Then run `just pen-check --pointer` with an ordinary mouse or trackpad and no pen
 nearby, and draw one stroke. The report must list `Timestamp` alone and a highest
-pressure of 0: a pointer measures no pen values, and LightPHI never invents them.
+pressure of 0: a pointer measures no pen values, and LightIHI never invents them.
 
 ### Keeping the recording
 

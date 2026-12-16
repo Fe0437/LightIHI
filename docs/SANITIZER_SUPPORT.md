@@ -1,6 +1,6 @@
 # Sanitizer support
 
-LightPHI has presets for AddressSanitizer, UndefinedBehaviorSanitizer and
+LightIHI has presets for AddressSanitizer, UndefinedBehaviorSanitizer and
 ThreadSanitizer. Nothing is instrumented by default.
 
 | Preset | Recipe | Enables | Build directory |
@@ -13,7 +13,7 @@ Each inherits the `debug` preset, so tests and examples are built too.
 
 ## What they are for here
 
-LightPHI allocates all of its storage once, at source creation, and then copies
+LightIHI allocates all of its storage once, at source creation, and then copies
 into fixed queues and arenas while input flows. The interesting failures are
 therefore out-of-bounds indexing of a ring buffer and reading a delivery slot that
 has been recycled. ASan is the tool for both, and
@@ -27,8 +27,8 @@ risks.
 
 TSan is the least useful today. A source is documented as serialized by its owner
 and delivers synchronously on the capture thread, so there is no concurrency inside
-LightPHI to find. It is present so a consumer can build their own threaded code
-against an instrumented LightPHI.
+LightIHI to find. It is present so a consumer can build their own threaded code
+against an instrumented LightIHI.
 
 ## Not part of the default gate
 
@@ -39,7 +39,7 @@ conversions, and before a release.
 ## Notes
 
 Compile options stay `PRIVATE` and link options are `PUBLIC`, so a consumer linking
-an instrumented LightPHI also links the runtime it needs.
+an instrumented LightIHI also links the runtime it needs.
 
 On MSVC only ASan is supported; the other two log a warning and are ignored.
 

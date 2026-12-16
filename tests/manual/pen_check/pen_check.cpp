@@ -1,6 +1,6 @@
 /**
  * {file}
- * {brief} Checks the selected LightPHI backend against a real pen, by hand.
+ * {brief} Checks the selected LightIHI backend against a real pen, by hand.
  *
  * A person draws in a window while every delivery is checked with ValidateBatch and timed against
  * the event that produced it. The result is a report tagged with the machine and tablet it came
@@ -11,18 +11,18 @@
 
 import std;
 
-import lightphi.backend;
+import lightihi.backend;
 
 extern "C"
 {
-    void  lightphi_pen_check_open(const char *recordPath);
-    void  lightphi_pen_check_run();
-    char *lightphi_pen_check_hardware();
+    void  lightihi_pen_check_open(const char *recordPath);
+    void  lightihi_pen_check_run();
+    char *lightihi_pen_check_hardware();
 }
 
 namespace
 {
-    using namespace lightphi::input;
+    using namespace lightihi::pen;
 
     /** {brief} Samples whose latency is kept; a long session keeps its first ones. */
     constexpr std::size_t MaximumTimedSamples{1U << 20U};
@@ -159,16 +159,16 @@ int main(int argc, char **argv)
     // The receiver keeps a million latencies; it lives on the heap, not the stack.
     const auto receiver{std::make_unique<CheckingReceiver>(*source)};
 
-    lightphi_pen_check_open(recordPath);
+    lightihi_pen_check_open(recordPath);
     if (const auto started{source->Start(*receiver)}; !started)
     {
         std::cerr << InputSourceErrorMessage(started.error()) << '\n';
         return 1;
     }
-    lightphi_pen_check_run();
+    lightihi_pen_check_run();
     source->Stop();
 
-    char *hardware{lightphi_pen_check_hardware()};
+    char *hardware{lightihi_pen_check_hardware()};
     receiver->Report(std::cout, hardware != nullptr ? hardware : "unknown");
     std::free(hardware); // NOLINT(cppcoreguidelines-no-malloc,cppcoreguidelines-owning-memory): strdup's string
     return receiver->Passed() ? 0 : 1;

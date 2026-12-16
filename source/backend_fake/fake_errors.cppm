@@ -5,11 +5,11 @@
  * Kept apart from the source because it changes for a different reason: these names grow when a
  * new failure becomes possible, while the source changes when queuing or dispatch does.
  */
-export module lightphi.backend.fake:errors;
+export module lightihi.backend.fake:errors;
 
 import std;
 
-export namespace lightphi::input::fake
+export namespace lightihi::pen::fake
 {
     /** {brief} Why fake construction or script enqueue failed. */
     enum class FakeSourceError : std::uint8_t
@@ -71,4 +71,4 @@ export namespace lightphi::input::fake
         }
         return "the fake dispatch failed for an unknown reason";
     }
-} // namespace lightphi::input::fake
+} // namespace lightihi::pen::fake

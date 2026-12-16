@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the LightPHI documentation site.
+"""Build the LightIHI documentation site.
 
 This is what `just generate-docs` runs, and it is the only entry point.
 
@@ -16,7 +16,7 @@ for a machine that already has the toolchain or an offline image that pre-instal
 Warnings are errors, so a cross-reference that stops resolving fails this command rather than
 quietly degrading the published site.
 
-LightPHI is consumed as a submodule, and a parent project's documentation build looks for the site
+LightIHI is consumed as a submodule, and a parent project's documentation build looks for the site
 at `build/docs/html`. Keep that output path.
 """
 

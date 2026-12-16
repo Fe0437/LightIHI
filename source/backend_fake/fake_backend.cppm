@@ -1,18 +1,19 @@
 /**
  * {file}
- * {brief} Declares the deterministic bounded LightPHI backend used by tests.
+ * {brief} Declares the deterministic bounded LightIHI backend used by tests.
  *
  * Operating-system capture and asynchronous scheduling are deliberately absent.
  */
-export module lightphi.backend.fake;
+export module lightihi.backend.fake;
 
 import std;
 
-export import lightphi.input;
+export import lightihi.pen;
 
 export import :errors;
+export import :gesture;
 
-namespace lightphi::input::fake
+namespace lightihi::pen::fake
 {
     /**
      * {brief} Private state of one fake source, defined in the implementation unit.
@@ -20,9 +21,9 @@ namespace lightphi::input::fake
      * The name has module linkage: a consumer can hold the pointer but never complete the type.
      */
     class FakeInputSourceImplementation;
-} // namespace lightphi::input::fake
+} // namespace lightihi::pen::fake
 
-export namespace lightphi::input::fake
+export namespace lightihi::pen::fake
 {
     /** {brief} Highest queue bound accepted by the fake source. */
     inline constexpr std::uint32_t MaximumQueuedBatches{1024U};
@@ -81,4 +82,4 @@ export namespace lightphi::input::fake
 
         Implementation _implementation;
     };
-} // namespace lightphi::input::fake
+} // namespace lightihi::pen::fake

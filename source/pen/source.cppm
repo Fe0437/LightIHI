@@ -4,14 +4,14 @@
  *
  * Operating-system capture, drawing coordinates, and tool behavior stay outside this partition.
  */
-export module lightphi.input:source;
+export module lightihi.pen:source;
 
 import std;
 
 import :capabilities;
 import :samples;
 
-export namespace lightphi::input
+export namespace lightihi::pen
 {
     /** {brief} Hard upper bound for one source delivery. */
     inline constexpr std::uint32_t MaximumBatchSamples{256U};
@@ -128,4 +128,4 @@ export namespace lightphi::input
         /** {brief} Stop delivery, cancel the active contact, and release the receiver. */
         virtual void Stop() noexcept = 0;
     };
-} // namespace lightphi::input
+} // namespace lightihi::pen

@@ -7,7 +7,7 @@
  * the check carries what earlier deliveries established. One sample's own fields are checked by
  * Validate; how a backend queues and hands batches over stays with the backend.
  */
-export module lightphi.input:batch_validation;
+export module lightihi.pen:batch_validation;
 
 import std;
 
@@ -16,7 +16,7 @@ import :samples;
 import :source;
 import :validation;
 
-export namespace lightphi::input
+export namespace lightihi::pen
 {
     /** {brief} Why one delivery breaks the delivery rules. */
     enum class BatchValidationReason : std::uint8_t
@@ -120,9 +120,9 @@ export namespace lightphi::input
         std::array<SampleId, MaximumBatchSamples>      PreviousPredictionIds{};       ///< Their identities.
         std::array<std::uint64_t, MaximumBatchSamples> PreviousPredictionSequences{}; ///< Their sequences.
     };
-} // namespace lightphi::input
+} // namespace lightihi::pen
 
-namespace lightphi::input::detail
+namespace lightihi::pen::detail
 {
     /** {brief} Running totals accumulated while checking the samples of one batch. */
     struct BatchScan
@@ -316,9 +316,9 @@ namespace lightphi::input::detail
         }
         return {};
     }
-} // namespace lightphi::input::detail
+} // namespace lightihi::pen::detail
 
-export namespace lightphi::input
+export namespace lightihi::pen
 {
     /**
      * {brief} Check one delivery against the delivery rules and return the state it leaves.
@@ -410,4 +410,4 @@ export namespace lightphi::input
         next.PreviousPredictionSequences = predictionSequences;
         return next;
     }
-} // namespace lightphi::input
+} // namespace lightihi::pen

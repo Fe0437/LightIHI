@@ -9,7 +9,7 @@
 #include <cstdint>
 #include <gsl/pointers>
 
-namespace lightphi::input::apple_detail
+namespace lightihi::pen::apple_detail
 {
     /** {brief} Apple event kind understood by the shared delivery core. */
     enum class CapturedEventKind : std::uint8_t
@@ -23,7 +23,7 @@ namespace lightphi::input::apple_detail
         Leave,          ///< The pen left the surface's reach, or the pointer left the window; no point.
     };
 
-    /** {brief} Backend-neutral capability bits shared with the LightPHI input contract. */
+    /** {brief} Backend-neutral capability bits shared with the LightIHI input contract. */
     enum class CapturedCapability : std::uint16_t
     {
         None       = 0U,       ///< No optional capability.
@@ -118,4 +118,4 @@ namespace lightphi::input::apple_detail
 
         gsl::not_null<IEventTarget *> _target;
     };
-} // namespace lightphi::input::apple_detail
+} // namespace lightihi::pen::apple_detail

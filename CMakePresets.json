@@ -14,8 +14,8 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "LIGHTPHI_BUILD_TESTS": "OFF",
-        "LIGHTPHI_BUILD_EXAMPLES": "OFF"
+        "LIGHTIHI_BUILD_TESTS": "OFF",
+        "LIGHTIHI_BUILD_EXAMPLES": "OFF"
       }
     },
     {
@@ -25,8 +25,8 @@
       "binaryDir": "${sourceDir}/build/debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "LIGHTPHI_BUILD_TESTS": "ON",
-        "LIGHTPHI_BUILD_EXAMPLES": "ON"
+        "LIGHTIHI_BUILD_TESTS": "ON",
+        "LIGHTIHI_BUILD_EXAMPLES": "ON"
       }
     },
     {
@@ -35,8 +35,8 @@
       "inherits": "debug",
       "binaryDir": "${sourceDir}/build/asan",
       "cacheVariables": {
-        "LIGHTPHI_ENABLE_ASAN": "ON",
-        "LIGHTPHI_ENABLE_UBSAN": "ON"
+        "LIGHTIHI_ENABLE_ASAN": "ON",
+        "LIGHTIHI_ENABLE_UBSAN": "ON"
       }
     },
     {
@@ -45,7 +45,7 @@
       "inherits": "debug",
       "binaryDir": "${sourceDir}/build/ubsan",
       "cacheVariables": {
-        "LIGHTPHI_ENABLE_UBSAN": "ON"
+        "LIGHTIHI_ENABLE_UBSAN": "ON"
       }
     },
     {
@@ -54,7 +54,7 @@
       "inherits": "debug",
       "binaryDir": "${sourceDir}/build/tsan",
       "cacheVariables": {
-        "LIGHTPHI_ENABLE_TSAN": "ON"
+        "LIGHTIHI_ENABLE_TSAN": "ON"
       }
     },
     {
@@ -63,7 +63,7 @@
       "inherits": "debug",
       "binaryDir": "${sourceDir}/build/manual",
       "cacheVariables": {
-        "LIGHTPHI_BUILD_MANUAL_CHECKS": "ON"
+        "LIGHTIHI_BUILD_MANUAL_CHECKS": "ON"
       }
     }
   ],

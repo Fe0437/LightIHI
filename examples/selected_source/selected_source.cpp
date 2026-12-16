@@ -1,37 +1,37 @@
 /**
  * {file}
- * {brief} Shows backend-agnostic use of the automatically selected LightPHI source.
+ * {brief} Shows backend-agnostic use of the automatically selected LightIHI source.
  *
  * Backend selection and operating-system event handling stay outside this example.
  */
 
 import std;
 
-import lightphi.backend;
+import lightihi.backend;
 
 namespace
 {
-    class Receiver final : public lightphi::input::IInputReceiver
+    class Receiver final : public lightihi::pen::IInputReceiver
     {
       public:
-        [[nodiscard]] lightphi::input::DeliveryResult
-        Receive(const lightphi::input::InputBatch &batch) noexcept override
+        [[nodiscard]] lightihi::pen::DeliveryResult
+        Receive(const lightihi::pen::InputBatch &batch) noexcept override
         {
             std::cout << "contact " << batch.Contact.Value << ", batch " << batch.BatchOrdinal << ", samples "
                       << batch.Samples.size() << '\n';
-            return lightphi::input::DeliveryResult::Accepted;
+            return lightihi::pen::DeliveryResult::Accepted;
         }
 
-        void SourceFailed(const lightphi::input::InputSourceError error) noexcept override
+        void SourceFailed(const lightihi::pen::InputSourceError error) noexcept override
         {
-            std::cerr << lightphi::input::InputSourceErrorMessage(error) << '\n';
+            std::cerr << lightihi::pen::InputSourceErrorMessage(error) << '\n';
         }
     };
 } // namespace
 
 int main()
 {
-    using namespace lightphi::input;
+    using namespace lightihi::pen;
 
     auto sourceResult{InputSource::Create()};
     if (!sourceResult)

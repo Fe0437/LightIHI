@@ -2,7 +2,7 @@
  * {file}
  * {brief} Declares the private bounded Apple event delivery state machine.
  *
- * Platform frameworks and public LightPHI types stay outside this file.
+ * Platform frameworks and public LightIHI types stay outside this file.
  */
 #pragma once
 
@@ -13,9 +13,9 @@
 #include <memory>
 #include <span>
 
-namespace lightphi::input::apple_detail
+namespace lightihi::pen::apple_detail
 {
-    /** {brief} Contact phase produced for the LightPHI adapter. */
+    /** {brief} Contact phase produced for the LightIHI adapter. */
     enum class DeliveryPhase : std::uint8_t
     {
         Begin,  ///< Opens a contact.
@@ -117,7 +117,7 @@ namespace lightphi::input::apple_detail
         void               _learnCapabilities(const CapturedEvent &event) noexcept;
         void               _fail(DeliveryFailure failure) noexcept;
 
-        // std::unique_ptr<T[]> is the owning form of a nothrow dynamic array. LightPHI is compiled
+        // std::unique_ptr<T[]> is the owning form of a nothrow dynamic array. LightIHI is compiled
         // without exceptions, so std::vector cannot report allocation failure and would abort where
         // this core must degrade to an invalid, reportable state.
         // NOLINTNEXTLINE(cppcoreguidelines-avoid-c-arrays,hicpp-avoid-c-arrays,modernize-avoid-c-arrays)
@@ -136,4 +136,4 @@ namespace lightphi::input::apple_detail
         bool                             _contactOpen{};
         bool                             _hovering{}; ///< Whether a Hover was sent since the last Leave or contact.
     };
-} // namespace lightphi::input::apple_detail
+} // namespace lightihi::pen::apple_detail

@@ -1,10 +1,10 @@
 /**
  * {file}
- * {brief} Re-exports the complete backend-neutral LightPHI input API.
+ * {brief} Re-exports the complete backend-neutral LightIHI input API.
  *
  * Backends and operating-system types stay outside this module.
  */
-export module lightphi.input;
+export module lightihi.pen;
 
 export import :capabilities;
 export import :samples;

@@ -1,7 +1,7 @@
 # Ruff's configuration: the formatter and linter policy for every Python file in the repository.
 #
 # This is `ruff.toml` rather than `pyproject.toml` because there is no Python package here to
-# describe. LightPHI is a C++23 project whose only Python is the documentation build under
+# describe. LightIHI is a C++23 project whose only Python is the documentation build under
 # `tools/docs/`. The C/C++ half of the same policy lives in .clang-format and .clang-tidy.
 
 # The column limit .clang-format sets for C++, so one number governs the whole repository.

@@ -7,11 +7,11 @@
 
 import std;
 
-import lightphi.input;
+import lightihi.pen;
 
 int main()
 {
-    using namespace lightphi::input;
+    using namespace lightihi::pen;
 
     constexpr InputSourceCapabilities capabilities{
         .Available           = InputCapability::Pressure | InputCapability::Timestamp,

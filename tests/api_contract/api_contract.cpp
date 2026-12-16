@@ -1,15 +1,16 @@
 /**
  * {file}
- * {brief} Proves the public LightPHI modules expose the intended C++23 contracts.
+ * {brief} Proves the public LightIHI modules expose the intended C++23 contracts.
  *
  * Runtime source behavior stays in the conformance suite.
  */
 
 import std;
 
-import lightphi.input;
+import lightihi.pen;
+import lightihi.gesture;
 
-using namespace lightphi::input;
+using namespace lightihi::pen;
 
 static_assert(std::is_trivially_copyable_v<SampleId>);
 static_assert(std::is_trivially_copyable_v<ContactId>);
@@ -20,8 +21,14 @@ static_assert(!std::copy_constructible<IInputSource>);
 static_assert(!std::move_constructible<IInputSource>);
 static_assert(std::same_as<decltype(Validate(InputSample{}, InputSourceCapabilities{})),
                            std::expected<void, SampleValidationError>>);
-inline constexpr InputSourceCapabilities PenCapabilities{.Available = InputCapability::Pressure | InputCapability::Tilt,
-                                                         .MaximumBatchSamples = 8U};
+inline constexpr InputSourceCapabilities PenCapabilities{
+    .Available           = InputCapability::Pressure | InputCapability::Tilt,
+    .MaximumBatchSamples = 8U,
+};
+static_assert(std::is_trivially_copyable_v<lightihi::gesture::GestureEvent>);
+static_assert(sizeof(lightihi::gesture::GesturePhase) == 1U);
+static_assert(!std::copy_constructible<lightihi::gesture::IGestureSource>);
+static_assert(!std::move_constructible<lightihi::gesture::IGestureSource>);
 static_assert(Supports(PenCapabilities, InputCapability::Pressure));
 static_assert(Supports(PenCapabilities, InputCapability::Pressure | InputCapability::Tilt));
 static_assert(!Supports(PenCapabilities, InputCapability::Prediction));

@@ -1,4 +1,4 @@
-# LightPHI developer entry points.
+# LightIHI developer entry points.
 set shell := ["sh", "-cu"]
 set windows-shell := ["powershell.exe", "-NoProfile", "-Command"]
 
@@ -68,10 +68,10 @@ test-tsan: _compile-tsan
 # Draw with a real pen; the report is appended to the git-ignored .private/manual-checks/.
 pen-check *arguments:
     cmake --preset manual
-    cmake --build --preset manual --target lightphi_pen_check --parallel
+    cmake --build --preset manual --target lightihi_pen_check --parallel
     cmake -E make_directory .private/manual-checks
     printf '\n## %s\n\n' "$(date '+%Y-%m-%d %H:%M')" >> .private/manual-checks/pen-check-results.md
-    ./build/manual/bin/lightphi_pen_check {{arguments}} | tee -a .private/manual-checks/pen-check-results.md
+    ./build/manual/bin/lightihi_pen_check {{arguments}} | tee -a .private/manual-checks/pen-check-results.md
 
 # Format every tracked C/C++ and Swift source file in place.
 format:

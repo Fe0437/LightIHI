@@ -68,7 +68,7 @@ Nothing generated is written into `docs/`: the prose is staged into `build/docs/
 and built from there, so `docs/` holds only what a person wrote. Warnings are errors,
 so a cross-reference that stops resolving fails the command.
 
-LightPHI is consumed as a submodule, and a parent project's documentation build looks
+LightIHI is consumed as a submodule, and a parent project's documentation build looks
 for the site at `build/docs/html`. Keep that output path.
 
 ## Sanitizers
@@ -87,13 +87,13 @@ gate.
 A debug build produces them in `build/debug/bin/`:
 
 ```sh
-./build/debug/bin/lightphi_validate_sample   # check a sample against capabilities
-./build/debug/bin/lightphi_scripted_input    # drive a receiver with deterministic input
-./build/debug/bin/lightphi_selected_source   # use the platform backend
+./build/debug/bin/lightihi_validate_sample   # check a sample against capabilities
+./build/debug/bin/lightihi_scripted_input    # drive a receiver with deterministic input
+./build/debug/bin/lightihi_selected_source   # use the platform backend
 ```
 
-`lightphi_selected_source` needs a platform backend and
-`lightphi_scripted_input` needs the fake source, so each is built only when its
+`lightihi_selected_source` needs a platform backend and
+`lightihi_scripted_input` needs the fake source, so each is built only when its
 target exists.
 
 ## Manual checks

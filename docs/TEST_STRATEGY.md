@@ -7,12 +7,14 @@ the whole suite finishes in about a second; there is no slower tier yet.
 
 | Test | Sees | Owns |
 |---|---|---|
-| `tests/api_contract/api_contract.cpp` | `lightphi.input` only | The exported contract: types are trivially copyable, sizes are stable, `Validate` accepts and rejects the right samples |
-| `tests/batch_validation_contract/batch_validation_contract.cpp` | `lightphi.input` only | The delivery rules: `ValidateBatch` names the exact rule each impossible batch breaks |
-| `tests/backend_contract/backend_contract.cpp` | `lightphi.backend` only | That the selected backend satisfies the portable API and reports a sane capability set |
-| `tests/apple_delivery_contract/apple_delivery_contract.cpp` | `LightPHIAppleInput` directly | The contact state machine: lifecycle, identities, busy retry, rejection, overflow, clamping |
-| `tests/fake_contract/fake_contract.cpp` | `lightphi.backend.fake` | The scripted source: descriptor bounds, batch validation, the fixed queue, explicit dispatch, cancelling on stop, and that every delivery obeys `ValidateBatch` |
-| `tests/macos_capture_fixtures.swift` | `LightPHIMacOSCapture` | How AppKit events become captured values: kinds, pressure, tilt and twist units, eraser, and an ordinary pointer reporting no pen values |
+| `tests/api_contract/api_contract.cpp` | `lightihi.pen` and `lightihi.gesture` only | The exported contracts: types are trivially copyable, sizes are stable, `Validate` accepts and rejects the right samples |
+| `tests/batch_validation_contract/batch_validation_contract.cpp` | `lightihi.pen` only | The delivery rules: `ValidateBatch` names the exact rule each impossible batch breaks |
+| `tests/backend_contract/backend_contract.cpp` | `lightihi.backend` only | That the selected backend satisfies the portable API, reports a sane capability set, and refuses gestures with no application running |
+| `tests/apple_delivery_contract/apple_delivery_contract.cpp` | `LightIHIAppleInput` directly | The contact state machine: lifecycle, identities, busy retry, rejection, overflow, clamping |
+| `tests/gesture_contract/gesture_contract.cpp` | `lightihi.backend.fake` | Which gestures are valid, and that the scripted gesture source delivers them unchanged and only while started |
+| `tests/fake_contract/fake_contract.cpp` | `lightihi.backend.fake` | The scripted source: descriptor bounds, batch validation, the fixed queue, explicit dispatch, cancelling on stop, and that every delivery obeys `ValidateBatch` |
+| `tests/macos_capture_fixtures.swift` | `LightIHIMacOSCapture` | How AppKit events become captured values: kinds, pressure, tilt and twist units, eraser, and an ordinary pointer reporting no pen values |
+| `tests/macos_gesture_mapping.swift` | `LightIHIMacOSCapture` | How AppKit gesture values become captured gestures: scale, turn direction, phases, and what is ignored |
 
 The first two are **consumer tests**: they see exactly what an application sees and
 never name a concrete backend. The last two are **component tests**: they verify one

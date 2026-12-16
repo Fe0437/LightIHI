@@ -5,11 +5,11 @@
  * What makes an observation acceptable is checked beside the capabilities it is checked against.
  * Contact delivery and backend lifecycle stay outside this partition.
  */
-export module lightphi.input:samples;
+export module lightihi.pen:samples;
 
 import std;
 
-export namespace lightphi::input
+export namespace lightihi::pen
 {
     /** {brief} Stable identity of one physical or predicted observation within a contact. */
     struct SampleId
@@ -58,4 +58,4 @@ export namespace lightphi::input
 
         friend constexpr bool operator==(const InputSample &, const InputSample &) = default;
     };
-} // namespace lightphi::input
+} // namespace lightihi::pen

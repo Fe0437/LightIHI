@@ -1,16 +1,17 @@
 /**
  * {file}
- * {brief} Selects the modern macOS pen backend and re-exports LightPHI input.
+ * {brief} Selects the modern macOS pen and gesture backends and re-exports the LightIHI contracts.
  *
  * AppKit events, windows, and device masks stay private to the backend.
  */
-export module lightphi.backend;
+export module lightihi.backend;
 
 import std;
 
-export import lightphi.input;
+export import lightihi.pen;
+export import :gesture;
 
-namespace lightphi::input
+namespace lightihi::pen
 {
     /**
      * {brief} Private state of one selected input source, defined in the implementation unit.
@@ -18,9 +19,9 @@ namespace lightphi::input
      * The name has module linkage: a consumer can hold the pointer but never complete the type.
      */
     class InputSourceImplementation;
-} // namespace lightphi::input
+} // namespace lightihi::pen
 
-export namespace lightphi::input
+export namespace lightihi::pen
 {
     /** {brief} Hard upper bound for queued macOS deliveries. */
     inline constexpr std::uint32_t MaximumBackendQueuedBatches{1024U};
@@ -33,7 +34,7 @@ export namespace lightphi::input
         /**
          * {brief} Whether an ordinary pointer may draw when no pen is present.
          *
-         * Off by default, because this interface is about pen hardware and a caller asking for a
+         * Off by default, because this source is about pen hardware and a caller asking for a
          * pen should not silently be handed a mouse. An application whose window must stay usable
          * on a machine with no tablet turns it on and receives real pointer contacts, reported
          * with the capabilities that device actually has - no pressure, tilt, twist or eraser.
@@ -67,7 +68,7 @@ export namespace lightphi::input
         return "the input source could not be created for an unknown reason";
     }
 
-    /** {brief} Current-platform input source selected by LightPHI's build. */
+    /** {brief} Current-platform input source selected by LightIHI's build. */
     class InputSource final : public IInputSource
     {
       public:
@@ -100,4 +101,4 @@ export namespace lightphi::input
 
         Implementation _implementation;
     };
-} // namespace lightphi::input
+} // namespace lightihi::pen
