@@ -60,6 +60,17 @@ private func replay(_ fixture: AppKitEventFixture) -> [String] {
     return failures
 }
 
+/// The presses that resize a window of 400 by 300 points, and those next to them that do not, told apart wrongly.
+private func wrongBorderPresses() -> [String] {
+    let size = CGSize(width: 400, height: 300)
+    let presses: [(CGPoint, Bool)] = [
+        (CGPoint(x: 2, y: 150), true), (CGPoint(x: 398, y: 150), true), (CGPoint(x: 200, y: 2), true),
+        (CGPoint(x: 391, y: 9), true), (CGPoint(x: 386, y: 2), true),
+        (CGPoint(x: 200, y: 150), false), (CGPoint(x: 8, y: 150), false), (CGPoint(x: 380, y: 20), false),
+    ]
+    return presses.filter { isOnResizeBorder($0.0, size: size) != $0.1 }.map { "press at \($0.0): expected \($0.1)" }
+}
+
 @main
 struct MacOSCaptureFixtures {
     static func main() {
@@ -68,7 +79,9 @@ struct MacOSCaptureFixtures {
             FileHandle.standardError.write("usage: lightihi_macos_capture_fixtures FIXTURE.json...\n".data(using: .utf8)!)
             exit(2)
         }
-        var failed = false
+        let wrongPresses = wrongBorderPresses()
+        wrongPresses.forEach { print($0) }
+        var failed = !wrongPresses.isEmpty
         for path in paths {
             guard let data = FileManager.default.contents(atPath: path),
                   let fixture = try? JSONDecoder().decode(AppKitEventFixture.self, from: data)

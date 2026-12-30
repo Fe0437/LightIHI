@@ -110,6 +110,8 @@ private final class MacOSInputMonitor {
     private var observedTablet = false
     private var observedPointer = false
     private var retryScheduled = false
+    /// Whether the button went down on the window's title bar or border, which then has it until it goes up.
+    private var windowHasPress = false
 
     init(sink: UnsafeMutableRawPointer, acceptPointerFallback: Bool) {
         self.sink = sink.assumingMemoryBound(to: lightihi.pen.apple_detail.AppleEventSink.self)
@@ -201,9 +203,17 @@ private final class MacOSInputMonitor {
             sink.pointee.ObserveDevice(mapAppKitCapabilities(event.capabilityMask, eraser: eraser))
             return
         }
-        // A pointer that moves off the drawing surface is no longer above it.
-        if event.type == .mouseMoved, !isOverContent(event) {
+        // A pointer that moves off the drawing surface is no longer above it. A press there moves or resizes the window,
+        // so it is no contact; one that began on the surface goes on wherever it is dragged.
+        let isLeaving = [.mouseMoved, .leftMouseDown].contains(event.type) && !isForContent(event)
+        if event.type == .leftMouseDown {
+            windowHasPress = isLeaving
+        }
+        if isLeaving {
             retryIfPending(sink.pointee.Submit(leaveEvent()))
+            return
+        }
+        if windowHasPress, [.leftMouseDragged, .leftMouseUp].contains(event.type) {
             return
         }
         if event.type == .mouseCancelled {

@@ -85,6 +85,10 @@ it. `AppleEventSink` stays a concrete non-polymorphic type because Swift holds i
 by raw pointer and calls its methods directly; the dispatch happens inside C++,
 where Swift cannot see it.
 
+`MacOSInputMonitor.swift` starts a contact only over a window's content view and
+away from its resize border: a press there, or on the title bar, is the window's
+until it is let go, and the pointer counts as no longer above the surface.
+
 Gestures use their own sink, `AppleGestureSink` in `apple_gesture_sink.h`, which
 hands each captured gesture to `IGestureTarget`; `GestureSource` implements that
 target, checks the values and calls the receiver. `MacOSGestureMonitor.swift`
